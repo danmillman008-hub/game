@@ -32,7 +32,7 @@ def next_topic(graph, mastery_state, model, flow_direction: str = "steady") -> d
     t = sorted(fringe, key=key)[0]
     m = mastery_state.get(t, {})
     why = (f"سهم در کنکور ≈ {graph.exam_share(t)*100:.1f}%، "
-           f"تسلط فعلی {model.display(m)}%، تمام پیش‌نیازها پاس شده (لبهٔ biruni گراف)")
+           f"تسلط فعلی {model.display(m)}%، تمام پیش‌نیازها پاس شده (لبهٔ بیرونی گراف)")
     return {"topic_id": t, "why": why, "node": graph.nodes[t],
             "mastery": model.display(m), "exam_share": round(graph.exam_share(t), 4)}
 
@@ -67,20 +67,44 @@ def plan_today(cfg, graph, mastery_state, model, srs_state, flow, bank, today: s
     mix = flow.difficulty_mix()
     target = nt["topic_id"] if nt else (due[0] if due else None)
     n_q = max(3, prac_min // 3)
-    blocks.append({
+    # چتر نجات weekly cadence: on the combined day (Saturday) the practice block
+    # becomes a combined exam-style session over the two rotation subjects.
+    import datetime
+    prog = cfg.get("program", {})
+    wk = prog.get("weekly", {})
+    d = datetime.date.fromisoformat(today)
+    prac_block = {
         "type": "practice", "minutes": prac_min, "topic_id": target, "n_questions": n_q,
         "difficulty_mix": mix,
         "why": f"band جریان: نرخ موفقیت {flow.rate():.0%} → {'سخت‌تر' if flow.direction()=='harder' else 'آسان‌تر' if flow.direction()=='easier' else 'ثابت'}",
         "action": "list_questions + record_answer",
-    })
-    # mock exam in phase 3 on the weekly exam day (Saturday = weekday 5)
-    import datetime
-    if ph.get("mock_exam_weekly") and datetime.date.fromisoformat(today).weekday() == 5:
+    }
+    if wk.get("combined_weekday") is not None and d.weekday() == wk["combined_weekday"] and not ph.get("mock_exam_weekly"):
+        subs = wk.get("combined_subjects", ["zist", "riazi"])
+        names = [cfg["subjects"][s]["name"] for s in subs if s in cfg.get("subjects", {})]
+        comb_hours = wk.get("combined_hours", 8)
+        comb_tests_raw = wk.get("combined_tests", 70)
+        comb_tests = int(comb_tests_raw * min(hours, comb_hours) / comb_hours)
+        day_names = ["دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه", "یکشنبه"]
+        prog_name = prog.get("name", "برنامهٔ هفتگی")
+        subs_fa = " و ".join(names)
+        prac_block.update({
+            "type": "practice_combined",
+            "subjects": subs, "subject_names": names,
+            "n_questions": max(comb_tests, n_q),
+            "why": (f"چتر نجات — {prog_name}: روز {day_names[d.weekday()]} "
+                    f"تمرین ترکیبی {subs_fa} ({comb_hours} ساعت / حدود {comb_tests_raw} تست)"),
+        })
+    blocks.append(prac_block)
+    # mock exam in phase 3 on the configured weekly exam day (چتر نجات: jome = Friday)
+    exam_wd = ph.get("exam_weekday", wk.get("exam_weekday", 5))
+    if ph.get("mock_exam_weekly") and d.weekday() == exam_wd:
         blocks.append({"type": "exam", "kind": "full", "minutes": None,
-                       "why": "فاز شبیه‌سازی کنکور: آزمون جامع",
+                       "why": "فاز شبیه‌سازی کنکور + چتر نجات: آزمون جامع هفتگی (جمعه)",
                        "action": "start_exam(kind='full')"})
     return {
         "date": today, "phase": ph["name"], "hours": hours,
+        "program": prog.get("name"),
         "blocks": blocks, "due_count": len(due),
         "fringe_size": len(graph.outer_fringe(mastery_state, model)),
     }

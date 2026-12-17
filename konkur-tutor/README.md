@@ -7,9 +7,9 @@
 ## شروع سریع
 ```bash
 cd konkur-tutor
-python3 -m unittest discover -s tests        # تست‌ها (۴۰ تست)
+python3 -m unittest discover -s tests        # تست‌ها (۶۳ تست)
 python3 -m tutor.cli --root .                  # واسط خط فرمان (help) — دستور dashboard هم dashبورد HTML می‌سازد
-python3 -m tutor.mcp_server --root .           # سرور MCP (۲۳ tool، برای اتصال به هر MCP client)
+python3 -m tutor.mcp_server --root .           # سرور MCP (۲۵ tool، برای اتصال به هر MCP client)
 ```
 بانک سؤال با ۱۶ سؤال seed (`knowledge/konkur-tajrobi/questions/seed.jsonl`) شروع می‌شود
 و با arrival منابع واقعی (Monta paste / دفترچه‌های کنکور) پر می‌شود.
@@ -19,6 +19,16 @@ Python 3.10+، فقط کتابخانهٔ استاندارد — نیازی به 
 1. هر جلسه بگو «بریم»؛ من `get_learner_brief` را می‌گیرم و برنامهٔ امروز را نشان می‌دهم.
 2. ترتیب جلسه: مرور → تدریس → تمرین → (در فاز ۳) آزمون جامع.
 3. هر جواب با `record_answer` ثبت می‌شود (BKT + SRS + flow به‌روز می‌شوند).
+
+
+## برنامهٔ مبنا: «چتر نجات» (Google Drive، از ۱ آذر ۱۴۰۵)
+برنامهٔ konkur-tutor بر اساس اپ «چتر نجات» است که از ۱ آذر ۱۴۰۵ شروع شده:
+- `config.json → program` — شروع 2026-11-22 (۱ آذر)، ماه‌های آبان تا اسفند با milestoneهای ۱ و ۱۵ هر ماه، ۶۰ فصل / ۱۸۰ bài.
+- فازها روی milestoneها لنگر خورده‌اند: فاز ۱ تا ۱۵ دی ۱۴۰۵، فاز ۲ تا ۱۵ اسفند، فاز ۳ تا کنکور.
+- ریتم هفتگی چتر نجات: **شنبه** تمرین ترکیبی زیست+ریاضی (۸ ساعت / ~۷۰ تست — بلوک `practice_combined`)، **جمعه** آزمون جامع هفتگی (در فاز ۳).
+- rutine روزانه: بلوک‌های ۳ روزهٔ متناوب (ریاضی+زیست دوازدهم → فیزیک+شیمی دوازدهم → پایه...), «اول درس بعد تست همان روز، هر روز مرور ۳ روز اخیر».
+- منابع خام در `knowledge/konkur-tajrobi/raw/` (فایل curriculum v12، برنامهٔ آزمون‌ها، rutine روزانه، PDF برنامهٔ ۱ آذر) و خلاصهٔ ساختاریافته در `knowledge/konkur-tajrobi/chatr-nejat.json`.
+- تست‌های `tests/test_chatr_nejat.py` این لنگرها را قفل می‌کنند + اسکن glitch (حروف CJK و کلمات لاتین ناخواسته) روی کد و داده.
 
 ## منابع (گام بعدی)
 - **سایت بانک سؤال (مثل «منتها»):** من هرگز وارد اکانت شما نمی‌شوم و پسورد را نمی‌گیرم.

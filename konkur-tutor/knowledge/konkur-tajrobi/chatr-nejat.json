@@ -1,0 +1,68 @@
+{
+  "program": "چتر نجات",
+  "basis": "اپلیکیشن Google Drive «چتر نجات» — از ۱ آذر ۱۴۰۵",
+  "sources": {
+    "folder_program_nejat": "1VhScNReXH7iuZhXg9M7Nbh6o685rDKjY",
+    "scanned_umbrella_pdf": "1PzB8TnHv-oaWJ2pinC37310xxt_XtDDG",
+    "curriculum_v12": "1K0qiEa-D6pNURdsZOMljdkosfH0_vQ14",
+    "weekly_test_program_docx": "14yWKH_kMz9GQRoKQ5p5Xfvw_bt5r735C",
+    "daily_routine_txt": "19AUwbgWjIT5q9CIcJ96WUdIpfYOyzYst",
+    "biomaze_daily_plans_folder": "1vOX-_vuxYUdT7__hduAhHTJwk_jbNoL5",
+    "biomaze_plan_1_azar": "1QnIF9Lu8PdhhVT7Dr1LnsDsxFODZRMwD",
+    "biomaze_plan_20_dey": "1u3eTtD_xUSRaybT7BKt5UPU2CYMh-hPd"
+  },
+  "raw_copies": [
+    "knowledge/konkur-tajrobi/raw/chatr-nejat.pdf",
+    "knowledge/konkur-tajrobi/raw/chatr-nejat-curriculum-v12.json",
+    "knowledge/konkur-tajrobi/raw/chatr-nejat-weekly-tests.docx",
+    "knowledge/konkur-tajrobi/raw/chatr-nejat-daily-routine.txt",
+    "knowledge/konkur-tajrobi/raw/chatr-nejat-plan-1azar.pdf"
+  ],
+  "start": "1405-09-01",
+  "start_gregorian": "2026-11-22",
+  "months": ["آبان", "آذر", "دی", "بهمن", "اسفند"],
+  "milestones": {
+    "1 آبان": "2026-10-23",
+    "15 آبان": "2026-11-06",
+    "1 آذر": "2026-11-22",
+    "15 آذر": "2026-12-06",
+    "1 دی": "2026-12-22",
+    "15 دی": "2027-01-05",
+    "1 بهمن": "2027-01-21",
+    "15 بهمن": "2027-02-04",
+    "1 اسفند": "2027-02-20",
+    "15 اسفند": "2027-03-06"
+  },
+  "structure": {
+    "programs": ["دوازدهم (همگام با برنامه frozen)", "یازدهم", "دهم"],
+    "subjects": ["zist", "shimi", "riazi", "fizik"],
+    "courses": ["bio10", "math10", "chem10", "phys10", "bio11", "math11", "chem11", "phys11", "bio12", "math12", "chem12", "phys12"],
+    "chapter_count": 60,
+    "lesson_count": 180,
+    "note": "هر درس (course) = ۵ فصل و هر فصل = ۳ bài؛ ساختار کتاب ← فصل ← مبحث"
+  },
+  "daily_routine": {
+    "alternating_3day_blocks": [
+      ["ریاضی دوازدهم", "زیست دوازدهم"],
+      ["فیزیک دوازدهم", "شیمی دوازدهم"],
+      ["ریاضی پایه (یازدهم و دهم)", "زیست پایه (یازدهم و دهم)"],
+      ["فیزیک پایه (یازدهم و دهم)", "شیمی پایه (یازدهم و دهم)"]
+    ],
+    "rule": "اول درس (خواندن یا تدریس) و بعد تست همان روز؛ هر روز مرور ۳ روز اخیر همان زوج درسی؛ پاسخ‌ها تصحیح و ثبت می‌شوند",
+    "per_subject_daily": {
+      "zist":  { "text_min": 60, "test_min": 120 },
+      "riazi": { "test_min": 120 },
+      "shimi": { "text_pages": 60, "tests": [25, 25, 30] },
+      "fizik": { "test_min": 120, "extra_tests": 5 }
+    },
+    "fixed_day_schedule": "۰۸:۳۰ تا ۲۲:۰۰ با بلوک‌های ۴۵ تا ۱۰۵ دقیقه و استراحت کوتاه (برنامهٔ biomaze)"
+  },
+  "weekly_cadence": {
+    "shanbe":  { "kind": "combined", "subjects": ["zist", "riazi"], "hours": 8, "tests": 70 },
+    "other_weekdays": { "kind": "per_subject_tests",
+      "zist": { "tests": 30 }, "riazi": { "tests": 30 }, "shimi": { "tests": 35 }, "fizik": { "tests": 25 } },
+    "jome":    { "kind": "weekly_exam", "note": "جمعه = روز آزمون هفتگی (مثلاً «جمعه ۱ آبان آزمون»)" },
+    "target_hours_week": 40,
+    "target_tests_total": 495
+  }
+}

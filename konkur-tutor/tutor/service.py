@@ -288,6 +288,7 @@ class TutorService:
         recent = [e["correct"] for e in ev[-ft.window:]]
         return {
             "profile": self.cfg["profile"],
+            "program": self.cfg.get("program", {}).get("name"),
             "subjects": self.graph.subject_progress(ms, self.model),
             "fringe_ready": len(self.graph.outer_fringe(ms, self.model)),
             "mastered_topics": len(self.graph.mastered(ms, self.model)),

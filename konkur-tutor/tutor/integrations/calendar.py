@@ -15,6 +15,7 @@ BLOCK_META = {
     "review":   {"title": "مرور (SRS)", "color_id": "5"},
     "teach":    {"title": "تدریس مبحث", "color_id": "9"},
     "practice": {"title": "تمرین", "color_id": "10"},
+    "practice_combined": {"title": "تمرین ترکیبی آخر هفته", "color_id": "10"},
     "exam":     {"title": "آزمون جامع", "color_id": "11"},
 }
 
@@ -39,6 +40,8 @@ def build_study_events(plan: dict, time_zone: str = DEFAULT_TZ, start_hour: int 
             title = f"{meta['title']}: {b['topic']}"
         if btype == "exam":
             title = f"آزمون جامع — {plan.get('phase', '')}"
+        if btype == "practice_combined" and b.get("subject_names"):
+            title = f"{meta['title']}: {' و '.join(b['subject_names'])}"
         desc = [f"فاز: {plan.get('phase', '')}", f"چرا: {b.get('why', '')}", f"اقدام: {b.get('action', '')}"]
         if b.get("topic_ids"):
             desc.append("مباحث مرور: " + ", ".join(b["topic_ids"]))
