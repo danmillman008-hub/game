@@ -33,13 +33,15 @@ class TutorService:
         self._ensure_seed()
 
     def _ensure_seed(self) -> None:
-        """Load the bundled seed questions once, when the bank is empty."""
-        seed = self.root / "knowledge" / "konkur-tajrobi" / "questions" / "seed.jsonl"
-        if seed.exists() and not self.store.read_jsonl("questions.jsonl"):
-            for line in seed.read_text(encoding="utf-8").splitlines():
-                line = line.strip()
-                if line:
-                    self.bank.add(json.loads(line))
+        """Load all bundled question files (questions/*.jsonl) once, when the
+        bank is empty — seed.jsonl plus curated real-book questions."""
+        qdir = self.root / "knowledge" / "konkur-tajrobi" / "questions"
+        if qdir.exists() and not self.store.read_jsonl("questions.jsonl"):
+            for seed in sorted(qdir.glob("*.jsonl")):
+                for line in seed.read_text(encoding="utf-8").splitlines():
+                    line = line.strip()
+                    if line:
+                        self.bank.add(json.loads(line))
 
     def render_dashboard(self, path: str | None = None) -> dict:
         """Render the static HTML dashboard (RTL Persian) from live state."""

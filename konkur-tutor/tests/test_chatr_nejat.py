@@ -167,3 +167,29 @@ class GlitchScanTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BankBooksTests(unittest.TestCase):
+    """Curated real-book questions load alongside the seed bank."""
+
+    def test_all_question_files_load_and_validate(self):
+        import tempfile, shutil
+        from pathlib import Path
+        from tutor.service import TutorService
+        from tutor.questions import validate_question
+        # real config+knowledge, but isolated state dir
+        root = Path(tempfile.mkdtemp(prefix="kt-bank-"))
+        (root / "config.json").symlink_to(Path(ROOT) / "config.json")
+        (root / "knowledge").symlink_to(Path(ROOT) / "knowledge")
+        try:
+            svc = TutorService(root)  # empty state -> seeds from questions/*.jsonl
+            bank = svc.bank.all()
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+        ids = [qd["id"] for qd in bank]
+        self.assertEqual(len(ids), len(set(ids)), "duplicate question ids")
+        for qd in bank:
+            self.assertEqual(validate_question(qd), [], f"invalid: {qd['id']}")
+        bb = [qd for qd in bank if qd["id"].startswith("q_bb_")]
+        self.assertEqual(len(bb), 20)
+        self.assertGreaterEqual(len(bank), 36)  # 16 seed + 20 curated
