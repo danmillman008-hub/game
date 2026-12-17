@@ -44,6 +44,11 @@ Python 3.10+، فقط کتابخانهٔ استاندارد — نیازی به 
   `calendar.json` (بلوک‌های برنامهٔ امروز به‌عنوان event)، `vercel.json` (deploy داشبورد HTML).
 - بعد از push با کانکتور مربوطه، idهای ریموت را با `remote <target> <json>` در `state/sync/remote.jsonl` ثبت می‌کنیم.
 - هیچ credentialای در کد یا state ذخیره نمی‌شود؛ push فقط از طریق کانکتورهای متصل انجام می‌شود.
+- Vercel: پروژهٔ `konkur-tutor-dashboard` (prj_kxQaeSsFhtDSTD5m1EQUppRK76qF) با rootDirectory برابر `konkur-tutor/site` ساخته شده است.
+  دپلوی دستی: در Vercel UI روی پروژه ← Deploy from Git ← repo `danmillman008-hub/game` ← branch `arena/6ffcae2c-game`
+  (یا با CLI: `vercel deploy --prod` روی همین repo و branch). اسنپ‌شات فعلی داشبورد در `konkur-tutor/site/index.html`
+  است و با `TutorService('.').render_dashboard()` بازسازی می‌شود. نکته: کانکتور `create_deployment` چون
+  projectSettings را در payload ارسال نمی‌کند با 400 پاسخ می‌دهد؛ به همین دلیل دپلوی دستی در UI یا CLI انجام می‌شود.
 
 ## ساختار
 ```
