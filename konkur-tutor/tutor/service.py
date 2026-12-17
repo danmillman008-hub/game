@@ -209,6 +209,10 @@ class TutorService:
             "content_files": content,
         }
 
+    # subject key -> raw textbook file prefix (knowledge/.../raw/textbook-<prefix><grade>.txt)
+    RAW_SUBJECT_PREFIX = {"zist": "bio", "shimi": "chem", "fizik": "phys", "riazi": "math",
+                          "zamin": "geol", "farsi": "farsi", "din": "din"}
+
     def search_knowledge(self, query: str, subject: str | None = None, limit: int = 10) -> list[dict]:
         hits = self.bank.search(query, subject=subject, limit=limit)
         content_hits = []
@@ -217,9 +221,21 @@ class TutorService:
             txt = f.read_text(encoding="utf-8")
             if q_low in txt.lower():
                 content_hits.append({"file": f.name, "snippet": txt[:300]})
+        # raw textbook corpus (raw/*.txt) — snippet around the first match
+        raw_dir = self.root / "knowledge" / "konkur-tajrobi" / "raw"
+        if raw_dir.exists():
+            prefix = self.RAW_SUBJECT_PREFIX.get(subject or "", None)
+            for f in sorted(raw_dir.glob("*.txt")):
+                if prefix and not f.name.startswith(f"textbook-{prefix}"):
+                    continue
+                txt = f.read_text(encoding="utf-8")
+                i = txt.lower().find(q_low)
+                if i >= 0:
+                    content_hits.append({"file": f"raw/{f.name}",
+                                         "snippet": txt[max(0, i - 200): i + 500]})
         return {"questions": [{k: q[k] for k in ("id", "stem", "topic_id", "subject", "difficulty", "source")}
                               for q in hits],
-                "content": content_hits[:5]}
+                "content": content_hits[:8]}
 
     def list_questions(self, topic_id: str | None = None, subject: str | None = None,
                          difficulty: int | None = None, limit: int = 50) -> list[dict]:

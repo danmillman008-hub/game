@@ -193,3 +193,26 @@ class BankBooksTests(unittest.TestCase):
         bb = [qd for qd in bank if qd["id"].startswith("q_bb_")]
         self.assertEqual(len(bb), 20)
         self.assertGreaterEqual(len(bank), 36)  # 16 seed + 20 curated
+
+
+class RawCorpusSearchTests(unittest.TestCase):
+    """search_knowledge also scans the raw textbook corpus."""
+
+    def test_raw_textbooks_searchable_by_subject(self):
+        import tempfile, shutil
+        from pathlib import Path
+        from tutor.service import TutorService
+        root = Path(tempfile.mkdtemp(prefix="kt-raw-"))
+        (root / "config.json").symlink_to(Path(ROOT) / "config.json")
+        (root / "knowledge").symlink_to(Path(ROOT) / "knowledge")
+        try:
+            svc = TutorService(root)
+            r = svc.search_knowledge("فتوسنتز", subject="zist")
+            files = [h["file"] for h in r["content"]]
+            self.assertTrue(any("textbook-bio" in f for f in files), files)
+            # subject filter excludes other subjects' books
+            self.assertFalse(any("textbook-phys" in f for f in files), files)
+            r2 = svc.search_knowledge("نیرو", subject="fizik")
+            self.assertTrue(any("textbook-phys" in h["file"] for h in r2["content"]))
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
