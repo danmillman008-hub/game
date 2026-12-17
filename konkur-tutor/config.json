@@ -1,0 +1,34 @@
+{
+  "profile": {
+    "name": "دانش‌آموز",
+    "field": "tajrobi",
+    "field_name": "علوم تجربی",
+    "goal": "پزشکی / دندانپزشکی / داروسازی — دانشگاه‌های تراز اول",
+    "hours_per_day": 8,
+    "started": "2026-12-17",
+    "target_exam": "کنکور سراسری ۱۴۰۶",
+    "exam_date": "2027-07-01"
+  },
+  "subjects": {
+    "zist":  { "name": "زیست‌شناسی",            "questions_in_exam": 45, "weight": 0.30, "pct_mean": 50, "pct_std": 20, "trz_mean": 5000, "trz_std": 1500 },
+    "shimi": { "name": "شیمی",                  "questions_in_exam": 35, "weight": 0.25, "pct_mean": 50, "pct_std": 20, "trz_mean": 5000, "trz_std": 1500 },
+    "fizik": { "name": "فیزیک",                  "questions_in_exam": 30, "weight": 0.20, "pct_mean": 50, "pct_std": 20, "trz_mean": 5000, "trz_std": 1500 },
+    "riazi": { "name": "ریاضی",                 "questions_in_exam": 30, "weight": 0.20, "pct_mean": 50, "pct_std": 20, "trz_mean": 5000, "trz_std": 1500 },
+    "zamin": { "name": "زمین‌شناسی (اختیاری)", "questions_in_exam": 0,  "weight": 0.05, "optional": true, "pct_mean": 50, "pct_std": 20, "trz_mean": 5000, "trz_std": 1500 }
+  },
+  "mastery": {
+    "p_init": 0.2, "p_learn": 0.25, "p_slip": 0.10, "p_guess": 0.20,
+    "aided_learn_factor": 0.5,
+    "mastered_threshold": 0.80,
+    "min_unaided_correct": 3,
+    "fringe_mastered_threshold": 0.82
+  },
+  "flow": { "window": 10, "lo": 0.70, "hi": 0.85 },
+  "srs": { "min_ease": 1.3, "initial_ease": 2.5 },
+  "exam": { "negative_factor": 0.3333 },
+  "phases": [
+    { "name": "فاز ۱ — یادگیری عمیق + تست آموزشی", "until": "2027-03-20", "review_share": 0.25, "teach_share": 0.45, "practice_share": 0.30 },
+    { "name": "فاز ۲ — تست ترکیبی + جمع‌بندی",      "until": "2027-06-15", "review_share": 0.35, "teach_share": 0.20, "practice_share": 0.45 },
+    { "name": "فاز ۳ — شبیه‌سازی کنکور",            "until": "2027-07-01", "review_share": 0.30, "teach_share": 0.10, "practice_share": 0.35, "mock_exam_weekly": 1 }
+  ]
+}

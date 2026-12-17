@@ -1,0 +1,653 @@
+{
+  "field": "tajrobi",
+  "note": "گراف دانش کنکور تجربی: subject -> chapter -> topic با وزن نسبی داخل هر درس (subject) (جمع وزن هر درس = 1) و پیش‌نیازها. وزن نهایی در کنکور = weight × وزن درس در config.json.",
+  "subjects": {
+    "zist": {
+      "name": "زیست‌شناسی",
+      "questions_in_exam": 45,
+      "chapters": [
+        {
+          "id": "zist-c1",
+          "title": "پایه — یاخته، مولکول‌های اطلاعاتی و انرژی",
+          "topics": [
+            {
+              "id": "zist-01",
+              "title": "ساختار یاخته و بافت‌های جانوری",
+              "weight": 0.08,
+              "bloom": "memory",
+              "prereqs": []
+            },
+            {
+              "id": "zist-02",
+              "title": "مولکول‌های اطلاعاتی: DNA، RNA، همانندسازی و پروتئین‌سازی",
+              "weight": 0.08,
+              "bloom": "concept",
+              "prereqs": [
+                "zist-01"
+              ]
+            },
+            {
+              "id": "zist-03",
+              "title": "متابولیسم و انرژی: آنزیم‌ها، ATP، تنفس سلولی، فتوسنتز",
+              "weight": 0.09,
+              "bloom": "concept",
+              "prereqs": [
+                "zist-01",
+                "zist-02"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zist-c2",
+          "title": "فیزیولوژی جانوری",
+          "topics": [
+            {
+              "id": "zist-04",
+              "title": "فیزیولوژی گیاهی: ساختار، انتقال آب و مواد، هورمون‌های گیاهی",
+              "weight": 0.06,
+              "bloom": "concept",
+              "prereqs": [
+                "zist-03"
+              ]
+            },
+            {
+              "id": "zist-05",
+              "title": "دستگاه گوارش و جذب مواد",
+              "weight": 0.07,
+              "bloom": "concept",
+              "prereqs": [
+                "zist-01"
+              ]
+            },
+            {
+              "id": "zist-06",
+              "title": "دستگاه گردش خون و تنفس",
+              "weight": 0.08,
+              "bloom": "concept",
+              "prereqs": [
+                "zist-01"
+              ]
+            },
+            {
+              "id": "zist-07",
+              "title": "دستگاه دفع و تنظیم اسمزی",
+              "weight": 0.04,
+              "bloom": "memory",
+              "prereqs": [
+                "zist-06"
+              ]
+            },
+            {
+              "id": "zist-08",
+              "title": "دستگاه ایمنی: ایمنی ذاتی و اکتسابی، واکسن",
+              "weight": 0.07,
+              "bloom": "concept",
+              "prereqs": [
+                "zist-06"
+              ]
+            },
+            {
+              "id": "zist-09",
+              "title": "دستگاه عصبی و حواس",
+              "weight": 0.08,
+              "bloom": "concept",
+              "prereqs": [
+                "zist-01"
+              ]
+            },
+            {
+              "id": "zist-10",
+              "title": "تنظیم هورمونی (غدد درون‌ریز)",
+              "weight": 0.06,
+              "bloom": "memory",
+              "prereqs": [
+                "zist-09"
+              ]
+            },
+            {
+              "id": "zist-11",
+              "title": "تولیدمثل و نمو در انسان",
+              "weight": 0.05,
+              "bloom": "concept",
+              "prereqs": [
+                "zist-09",
+                "zist-10"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zist-c3",
+          "title": "گیاهان، ژنتیک و بوم‌شناسی",
+          "topics": [
+            {
+              "id": "zist-12",
+              "title": "تولیدمثل در گیاهان: گل، دانه، میوه",
+              "weight": 0.05,
+              "bloom": "memory",
+              "prereqs": [
+                "zist-04"
+              ]
+            },
+            {
+              "id": "zist-13",
+              "title": "ژنتیک و وراثت: قوانین مندل،-linked..",
+              "weight": 0.1,
+              "bloom": "procedure",
+              "prereqs": [
+                "zist-02"
+              ]
+            },
+            {
+              "id": "zist-14",
+              "title": "زیست‌فناوری و کاربردهای آن",
+              "weight": 0.04,
+              "bloom": "concept",
+              "prereqs": [
+                "zist-02",
+                "zist-13"
+              ]
+            },
+            {
+              "id": "zist-15",
+              "title": "بوم‌سازگان، چرخه‌های ماده و محیط زیست",
+              "weight": 0.05,
+              "bloom": "concept",
+              "prereqs": [
+                "zist-03"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shimi": {
+      "name": "شیمی",
+      "questions_in_exam": 35,
+      "chapters": [
+        {
+          "id": "shimi-c1",
+          "title": "ساختار ماده و استوکیومتری",
+          "topics": [
+            {
+              "id": "shimi-01",
+              "title": "ساختار اتم، عدد جرمی، ایزوتوپ، مدل‌های اتمی",
+              "weight": 0.0778,
+              "bloom": "memory",
+              "prereqs": []
+            },
+            {
+              "id": "shimi-02",
+              "title": "آرایش الکترونی و جدول تناوبی + تناوب",
+              "weight": 0.0778,
+              "bloom": "concept",
+              "prereqs": [
+                "shimi-01"
+              ]
+            },
+            {
+              "id": "shimi-03",
+              "title": "پیوند شیمیایی و شکل هندسی مولکول‌ها",
+              "weight": 0.0889,
+              "bloom": "concept",
+              "prereqs": [
+                "shimi-02"
+              ]
+            },
+            {
+              "id": "shimi-04",
+              "title": "استوکیومتری و معادلات شیمیایی",
+              "weight": 0.0889,
+              "bloom": "procedure",
+              "prereqs": [
+                "shimi-01"
+              ]
+            },
+            {
+              "id": "shimi-05",
+              "title": "محلول‌ها، انحلال و غلظت‌ها",
+              "weight": 0.0667,
+              "bloom": "procedure",
+              "prereqs": [
+                "shimi-04"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shimi-c2",
+          "title": "شیمی فیزیکی",
+          "topics": [
+            {
+              "id": "shimi-06",
+              "title": "ترمودینامیک شیمیایی: آنتالپی، آنتروپی، انرژی آزاد گیبس",
+              "weight": 0.0889,
+              "bloom": "procedure",
+              "prereqs": [
+                "shimi-04"
+              ]
+            },
+            {
+              "id": "shimi-07",
+              "title": "سینتیک: سرعت واکنش و عوامل مؤثر",
+              "weight": 0.0556,
+              "bloom": "concept",
+              "prereqs": [
+                "shimi-06"
+              ]
+            },
+            {
+              "id": "shimi-08",
+              "title": "تعادل شیمیایی و اصل لوشاتلیه",
+              "weight": 0.1,
+              "bloom": "procedure",
+              "prereqs": [
+                "shimi-06"
+              ]
+            },
+            {
+              "id": "shimi-09",
+              "title": "اسید و باز، pH، بافر، هیدرولیز",
+              "weight": 0.1,
+              "bloom": "procedure",
+              "prereqs": [
+                "shimi-05",
+                "shimi-08"
+              ]
+            },
+            {
+              "id": "shimi-10",
+              "title": "اکسایش-کاهش و الکتروشیمی: pil، الکترولیز، خوردگی",
+              "weight": 0.1,
+              "bloom": "procedure",
+              "prereqs": [
+                "shimi-03",
+                "shimi-06"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shimi-c3",
+          "title": "شیمی آلی و کاربردی",
+          "topics": [
+            {
+              "id": "shimi-11",
+              "title": "شیمی آلی: هیدروکربن‌ها و گروه‌های عاملی",
+              "weight": 0.111,
+              "bloom": "concept",
+              "prereqs": [
+                "shimi-03"
+              ]
+            },
+            {
+              "id": "shimi-12",
+              "title": "شیمی در زندگی روزمره و صنعت",
+              "weight": 0.0444,
+              "bloom": "application",
+              "prereqs": [
+                "shimi-11"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "fizik": {
+      "name": "فیزیک",
+      "questions_in_exam": 30,
+      "chapters": [
+        {
+          "id": "fizik-c1",
+          "title": "مکانیک",
+          "topics": [
+            {
+              "id": "fizik-01",
+              "title": "اندازه‌گیری، خطا و بردارها",
+              "weight": 0.0312,
+              "bloom": "procedure",
+              "prereqs": []
+            },
+            {
+              "id": "fizik-02",
+              "title": "حرکت‌شناسی (حرکت بر خط راست)",
+              "weight": 0.0833,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-01"
+              ]
+            },
+            {
+              "id": "fizik-03",
+              "title": "دینامیک: قوانین نیوتن",
+              "weight": 0.1042,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-02"
+              ]
+            },
+            {
+              "id": "fizik-04",
+              "title": "کار، انرژی و توان",
+              "weight": 0.1042,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-02"
+              ]
+            },
+            {
+              "id": "fizik-05",
+              "title": "تکانه و برخورد",
+              "weight": 0.0625,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-03"
+              ]
+            },
+            {
+              "id": "fizik-06",
+              "title": "حرکت دایره‌ای یکنواخت",
+              "weight": 0.0521,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-03"
+              ]
+            },
+            {
+              "id": "fizik-07",
+              "title": "gravitation (گرانش)",
+              "weight": 0.0417,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-03",
+                "fizik-04"
+              ]
+            },
+            {
+              "id": "fizik-14",
+              "title": "فشار و شاره‌ها",
+              "weight": 0.0625,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-03"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fizik-c2",
+          "title": "نوسان، موج و صوت",
+          "topics": [
+            {
+              "id": "fizik-08",
+              "title": "نوسان و موج",
+              "weight": 0.0625,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-02",
+                "fizik-04"
+              ]
+            },
+            {
+              "id": "fizik-09",
+              "title": "صوت",
+              "weight": 0.0417,
+              "bloom": "concept",
+              "prereqs": [
+                "fizik-08"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fizik-c3",
+          "title": "الکتریسیته و مغناطیس",
+          "topics": [
+            {
+              "id": "fizik-10",
+              "title": "بار الکتریکی، میدان و پتانسیل",
+              "weight": 0.0833,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-01"
+              ]
+            },
+            {
+              "id": "fizik-11",
+              "title": "جریان الکتریکی و مدارها",
+              "weight": 0.0833,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-10"
+              ]
+            },
+            {
+              "id": "fizik-12",
+              "title": "مغناطیس و القای الکترومغناطیسی",
+              "weight": 0.0625,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-10",
+                "fizik-11"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fizik-c4",
+          "title": "نور و فیزیک نوین",
+          "topics": [
+            {
+              "id": "fizik-13",
+              "title": "نور: آینه، عدسی، شکست و تداخل",
+              "weight": 0.0625,
+              "bloom": "procedure",
+              "prereqs": [
+                "fizik-01"
+              ]
+            },
+            {
+              "id": "fizik-15",
+              "title": "فیزیک نوین: اثر فوتوالکتریک، مدل بور، هسته",
+              "weight": 0.0625,
+              "bloom": "concept",
+              "prereqs": [
+                "fizik-02"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "riazi": {
+      "name": "ریاضی",
+      "questions_in_exam": 30,
+      "chapters": [
+        {
+          "id": "riazi-c1",
+          "title": "جبر و تابع",
+          "topics": [
+            {
+              "id": "riazi-01",
+              "title": "مجموعه، الگو و دنباله",
+              "weight": 0.09,
+              "bloom": "procedure",
+              "prereqs": []
+            },
+            {
+              "id": "riazi-02",
+              "title": "توان گویا و رادیکال",
+              "weight": 0.05,
+              "bloom": "procedure",
+              "prereqs": [
+                "riazi-01"
+              ]
+            },
+            {
+              "id": "riazi-03",
+              "title": "چندجمله‌ای، معادله و نامعادله درجه ۲",
+              "weight": 0.08,
+              "bloom": "procedure",
+              "prereqs": [
+                "riazi-01"
+              ]
+            },
+            {
+              "id": "riazi-04",
+              "title": "قدر مطلق",
+              "weight": 0.04,
+              "bloom": "procedure",
+              "prereqs": [
+                "riazi-03"
+              ]
+            },
+            {
+              "id": "riazi-05",
+              "title": "تابع: دامنه، برد، تابع نمایی و لگاریتمی، وارون",
+              "weight": 0.1,
+              "bloom": "concept",
+              "prereqs": [
+                "riazi-03"
+              ]
+            },
+            {
+              "id": "riazi-06",
+              "title": "مثلثات",
+              "weight": 0.1,
+              "bloom": "procedure",
+              "prereqs": [
+                "riazi-01"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "riazi-c2",
+          "title": "حسابان",
+          "topics": [
+            {
+              "id": "riazi-07",
+              "title": "حد و پیوستگی",
+              "weight": 0.07,
+              "bloom": "concept",
+              "prereqs": [
+                "riazi-05"
+              ]
+            },
+            {
+              "id": "riazi-08",
+              "title": "مشتق",
+              "weight": 0.08,
+              "bloom": "procedure",
+              "prereqs": [
+                "riazi-07"
+              ]
+            },
+            {
+              "id": "riazi-09",
+              "title": "کاربرد مشتق: بهینه‌سازی و رسم نمودار",
+              "weight": 0.07,
+              "bloom": "procedure",
+              "prereqs": [
+                "riazi-08"
+              ]
+            },
+            {
+              "id": "riazi-10",
+              "title": "انتگرال",
+              "weight": 0.1,
+              "bloom": "procedure",
+              "prereqs": [
+                "riazi-08"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "riazi-c3",
+          "title": "هندسه، آمار و احتمال",
+          "topics": [
+            {
+              "id": "riazi-11",
+              "title": "هندسه تحلیلی: خط، دایره، مقاطع مخروطی",
+              "weight": 0.06,
+              "bloom": "procedure",
+              "prereqs": [
+                "riazi-01",
+                "riazi-06"
+              ]
+            },
+            {
+              "id": "riazi-12",
+              "title": "احتمال و ترکیبیات (شمارش)",
+              "weight": 0.1,
+              "bloom": "procedure",
+              "prereqs": [
+                "riazi-01"
+              ]
+            },
+            {
+              "id": "riazi-13",
+              "title": "آمار",
+              "weight": 0.06,
+              "bloom": "procedure",
+              "prereqs": [
+                "riazi-12"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "zamin": {
+      "name": "زمین‌شناسی (اختیاری)",
+      "questions_in_exam": 0,
+      "chapters": [
+        {
+          "id": "zamin-c1",
+          "title": "زمین‌شناسی",
+          "topics": [
+            {
+              "id": "zamin-01",
+              "title": "ساختمان درونی زمین و زمین‌ساخت صفحه‌ای",
+              "weight": 0.3,
+              "bloom": "concept",
+              "prereqs": []
+            },
+            {
+              "id": "zamin-02",
+              "title": "کانی‌ها و سنگ‌ها",
+              "weight": 0.3,
+              "bloom": "memory",
+              "prereqs": []
+            },
+            {
+              "id": "zamin-03",
+              "title": "آب‌های زیرزمینی و آب‌های سطحی",
+              "weight": 0.15,
+              "bloom": "concept",
+              "prereqs": [
+                "zamin-01"
+              ]
+            },
+            {
+              "id": "zamin-04",
+              "title": "آب ipseهوا و اقلیم",
+              "weight": 0.15,
+              "bloom": "concept",
+              "prereqs": []
+            },
+            {
+              "id": "zamin-05",
+              "title": "نقشه‌خوانی و GIS",
+              "weight": 0.1,
+              "bloom": "procedure",
+              "prereqs": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
