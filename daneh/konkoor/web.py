@@ -3,7 +3,7 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import json, os
-from . import study, pathway
+from . import study, pathway, cycles
 from .maze import calendar
 from . import library
 from .store import dump
@@ -11,22 +11,54 @@ from .store import dump
 ASSETS = Path(__file__).parent
 
 
+def coach_status():
+    preview = os.getenv("KONKOOR_PREVIEW") == "1"
+    opted_in = not preview and os.getenv("KONKOOR_COACH") == "1"
+    configured = bool(
+        (os.getenv("KONKOOR_API_KEY") or os.getenv("OPENAI_API_KEY"))
+        and os.getenv("KONKOOR_MODEL")
+    )
+    available = opted_in and configured
+    if preview:
+        reason = "مربی بیرونی در پیش‌نمایش غیرفعال است؛ راهنمای محلی فعال است"
+    elif not opted_in:
+        reason = "ارسال به API خاموش است؛ راهنمای محلی فعال است"
+    elif not configured:
+        reason = "کلید یا مدل تنظیم نشده؛ بدون درخواست شبکه، راهنمای محلی"
+    else:
+        reason = "ارسال فقط پس از نمره‌دهی و تأیید صریح کاربر"
+    return dict(
+        opted_in=opted_in,
+        configured=configured,
+        available=available,
+        vision=available and os.getenv("KONKOOR_COACH_VISION") == "1",
+        reason=reason,
+    )
+
+
 def coach_enabled():
-    return os.getenv("KONKOOR_PREVIEW") != "1" and os.getenv("KONKOOR_COACH") == "1"
+    return coach_status()["available"]
 
 
 def feedback(sid, qid):
-    if not coach_enabled():
-        raise ValueError("مربی اختیاری غیرفعال است")
+    if not coach_status()["opted_in"]:
+        raise ValueError("ارسال داده به مربی غیرفعال است")
+    # With opt-in but no key/model, mentor.advise returns local guidance without
+    # any network request. Availability is reported separately in state().
     return study.coach(sid, qid)
 
 
 def state():
     hist = study.history(1)
+    coach = coach_status()
     return dict(
         profile=study.dashboard(),
-        coach=coach_enabled(),
-        vision=coach_enabled() and os.getenv("KONKOOR_COACH_VISION") == "1",
+        coach=coach["available"],
+        coach_opted_in=coach["opted_in"],
+        coach_status=coach,
+        vision=coach["vision"],
+        coverage=study.coverage(),
+        cycle=cycles.latest(),
         mistakes=[] if hist and not hist[0]["closed"] else pathway.mistakes(),
         plan=study.plan(),
         calendar=calendar(),
@@ -51,6 +83,12 @@ OPS = dict(
     close=study.close,
     hint=study.hint,
     resume=study.resume,
+    coverage=study.coverage,
+    cycle_start=cycles.start,
+    cycle_status=lambda cycle: cycles.status(cycle),
+    cycle_advance=lambda cycle, action, expected=None: cycles.advance(
+        cycle, action, expected
+    ),
 )
 
 

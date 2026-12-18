@@ -2,7 +2,7 @@ from typing import Any
 from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.utilities.types import Image
 import os, io
-from . import study, library, maze
+from . import study, library, maze, cycles
 from .store import db
 
 app = FastMCP(
@@ -71,8 +71,19 @@ def daily_plan(minutes: int = 30) -> dict[str, Any]:
 
 @app.tool()
 def progress() -> dict[str, Any]:
-    """گراف پیش‌نیاز، تسلط تخمینی، خطاها، مأموریت روز و جلسهٔ باز."""
-    return {**study.dashboard(), "sessions": study.history(5)}
+    """گراف پیش‌نیاز، تسلط تخمینی، خطاها، پوشش شمارشی و چرخهٔ باز."""
+    return {
+        **study.dashboard(),
+        "sessions": study.history(5),
+        "coverage": study.coverage(),
+        "cycle": cycles.latest(),
+    }
+
+
+@app.tool()
+def coverage() -> dict[str, Any]:
+    """شمارش محلی چهار درس؛ درصد پوشش واقعی بدون دادهٔ معتبر ساخته نمی‌شود."""
+    return study.coverage()
 
 
 @app.tool()
@@ -132,7 +143,7 @@ def finish_session(session: str) -> dict[str, Any]:
 @app.tool()
 def analyze_reason(session: str, qid: str) -> dict[str, Any]:
     """تحلیل اختیاری پس از تصحیح با ارسال همان تست، دلیل و درسنامه به API با رضایت کاربر."""
-    if os.getenv("KONKOOR_COACH") != "1":
+    if os.getenv("KONKOOR_COACH") != "1" or os.getenv("KONKOOR_PREVIEW") == "1":
         raise ValueError("ارسال داده به مربی غیرفعال است")
     return study.coach(session, qid)
 
@@ -193,6 +204,26 @@ def review_pages(book: str, limit: int = 25) -> list[dict[str, Any]]:
 
 
 from . import pathway
+
+
+@app.tool()
+def cycle_start(topic: str, path: str) -> dict[str, Any]:
+    """چرخهٔ پایدار A (درس/تمرین/آزمون) یا B (diagnostic/repair/independent) را شروع کن."""
+    return cycles.start(topic, path)
+
+
+@app.tool()
+def cycle_status(cycle: str) -> dict[str, Any]:
+    """وضعیت و revision چرخه را بعد از reload بگیر؛ پاسخ فعال فاش نمی‌شود."""
+    return cycles.status(cycle)
+
+
+@app.tool()
+def cycle_advance(
+    cycle: str, action: str, expected: str | None = None
+) -> dict[str, Any]:
+    """گام مجاز چرخه را با revision فعلی پیشرفته کن."""
+    return cycles.advance(cycle, action, expected)
 
 
 @app.tool()

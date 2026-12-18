@@ -25,6 +25,13 @@ def advise(q, t, r):
         else t["steps"][0],
         mode="local",
     )
+    if not model or not (
+        os.getenv("KONKOOR_API_KEY") or os.getenv("OPENAI_API_KEY")
+    ):
+        return dict(
+            local,
+            provider="مربی API پیکربندی نشده؛ بدون درخواست شبکه، راهنمای محلی",
+        )
     with db() as c:
         cached = c.execute(
             "select value from preferences where name=?", (ident,)
