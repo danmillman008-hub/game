@@ -71,6 +71,8 @@ CREATE INDEX IF NOT EXISTS turns_stamp ON turns(stamp);
 CREATE TABLE IF NOT EXISTS checks(topic TEXT PRIMARY KEY,passed INTEGER,tries INTEGER,stamp REAL);
 CREATE TABLE IF NOT EXISTS preferences(name TEXT PRIMARY KEY,value TEXT);
 CREATE TABLE IF NOT EXISTS drafts(book TEXT,p INTEGER,kind TEXT,body TEXT, PRIMARY KEY(book,p,kind));
+CREATE TABLE IF NOT EXISTS cycles(id TEXT PRIMARY KEY,topic TEXT,path TEXT,stage TEXT,
+ session TEXT,data TEXT,created REAL,updated REAL);
 """
 
 
@@ -79,9 +81,10 @@ def db(write=False):
     con = sqlite3.connect(home() / "study.sqlite", timeout=30)
     con.row_factory = sqlite3.Row
     try:
-        if con.execute("pragma user_version").fetchone()[0] < 2:
+        if con.execute("pragma user_version").fetchone()[0] < 3:
             con.execute("pragma journal_mode=WAL")
-            con.executescript(SCHEMA + "PRAGMA user_version=2;")
+            # All statements are idempotent; this also adds cycles to a v2 DB.
+            con.executescript(SCHEMA + "PRAGMA user_version=3;")
         if write:
             con.execute("BEGIN IMMEDIATE")
         yield con

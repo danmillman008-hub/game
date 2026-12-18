@@ -251,10 +251,23 @@ def lesson(topic, advance=False):
         )
 
 
-def start(topic=None, count=1, seconds=0, exam_scope=False, factor=None):
+def start(
+    topic=None,
+    count=1,
+    seconds=0,
+    exam_scope=False,
+    factor=None,
+    diagnostic=False,
+    exclude=(),
+):
     if factor is not None and factor not in (0.75, 1, 1.25):
         raise ValueError("ضریب زمان نامعتبر")
-    exam = seconds > 0 or factor is not None
+    if diagnostic and (seconds or factor is not None or count != 1 or exam_scope):
+        raise ValueError("diagnostic فقط یک سؤال مستقل و بدون زمان/راهنما است")
+    excluded = set(exclude)
+    if not all(isinstance(q, str) for q in excluded):
+        raise ValueError("فهرست حذف سؤال نامعتبر است")
+    exam = not diagnostic and (seconds > 0 or factor is not None)
     if not 1 <= count <= 200 or not 0 <= seconds <= 18000 or (not exam and count != 1):
         raise ValueError("تعداد یا زمان نامعتبر")
     with db(True) as c:
@@ -273,7 +286,9 @@ def start(topic=None, count=1, seconds=0, exam_scope=False, factor=None):
             eligible.sort(key=lambda n: (bool(n["needs"]), -n["priority"]))
         options = []
         for n in eligible:
-            pool, _ = policy.pick(c, n, count, exam, now().timestamp())
+            pool, _ = policy.pick(
+                c, n, count, exam, now().timestamp(), exclude=excluded
+            )
             for j, (q, probability, d, is_due) in enumerate(pool):
                 options.append(
                     (
@@ -306,7 +321,7 @@ def start(topic=None, count=1, seconds=0, exam_scope=False, factor=None):
             "insert into sessions values(?,?,?,?,0)",
             (
                 sid,
-                "exam" if exam else "practice",
+                "diagnostic" if diagnostic else "exam" if exam else "practice",
                 stamp,
                 stamp + seconds if exam else None,
             ),

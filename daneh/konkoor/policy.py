@@ -135,8 +135,9 @@ def state(rows, stamp):
     )
 
 
-def pick(c, node, count, exam, stamp):
+def pick(c, node, count, exam, stamp, exclude=()):
     k = node["id"]
+    excluded = set(exclude)
     rows = recent(c, k)
     profile = state(rows, stamp)
     seen = {r["q"] for r in rows[:3]}
@@ -145,7 +146,7 @@ def pick(c, node, count, exam, stamp):
     for d in range(1, 6):
         p, info = profile["scores"][d]
         # Keep fresh candidates bounded per difficulty. History breaks ties inside a short candidate window.
-        amount = count if exam else 3
+        amount = (count if exam else 3) + len(excluded)
         fresh = c.execute(
             """select id from items where topic=? and d=? and not exists
           (select 1 from reviews where q=items.id) order by id limit ?""",
@@ -166,7 +167,7 @@ def pick(c, node, count, exam, stamp):
         due = c.execute(
             """select q,d,card,due from reviews join items on q=items.id
         where topic=? and due<=? order by due limit ?""",
-            (k, 1e16 if exam else stamp, max(8, count)),
+            (k, 1e16 if exam else stamp, max(8, count) + len(excluded)),
         )
         for q, d, card, when in due:
             p, info = profile["scores"][d]
@@ -180,6 +181,7 @@ def pick(c, node, count, exam, stamp):
             ranked.append(
                 (-1 if exam else bonus - abs(p - profile["target"]), q, p, d, True)
             )
+    ranked = [record for record in ranked if record[1] not in excluded]
     ranked.sort(
         key=lambda t: (
             -t[0],
