@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "konkoor-mcp"
+version = "0.2.0"
+description = "Persian source-based practice and tutoring over MCP"
+requires-python = ">=3.11"
+dependencies = [
+ "mcp>=1.20,<2", "pydantic>=2.10,<3", "httpx>=0.27,<1",
+ "fsrs>=6.3,<7", "jdatetime>=5,<6", "tzdata",
+ "pypdfium2>=5,<6", "pillow>=11,<14", "pytesseract>=0.3.13,<0.4"
+]
+[project.scripts]
+konkoor = "konkoor.cli:main"
+[tool.setuptools]
+packages = ["konkoor"]
+[tool.setuptools.package-data]
+konkoor = ["*.html","*.json","cards/*.webp","*.woff2","OFL.txt"]
+[project.optional-dependencies]
+test = ["pytest>=8","reportlab>=4"]

@@ -1,0 +1,135 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>دانه | تمرین کنکور</title>
+<link rel="icon" href="/icon.svg"><style>
+@font-face{font-family:V;src:url(/vazir.woff2)}
+*{box-sizing:border-box}
+:root{--ink:#1c283d;--gray:#53667b;--purple:#6545ce;--line:#dfe4ed;--mint:#147361}
+body{margin:0;background:#f5f6fb;color:var(--ink);font:16px/1.85 V,Tahoma,sans-serif}
+header,nav,.row,.badge{display:flex;align-items:center;gap:12px}header{max-width:1140px;margin:auto;justify-content:space-between;padding:21px 22px}
+nav{gap:6px}button,a,input,textarea,select{font:inherit;border-radius:15px;border:0;padding:10px 17px}a,button{cursor:pointer;font-weight:700;color:var(--purple);background:#efebff;text-decoration:none;transition:.14s}button:hover,a:hover{filter:brightness(.95);transform:translateY(-1px)}button:focus-visible,a:focus-visible{outline:3px solid #ff9a31}
+nav button{background:transparent;color:var(--gray);font-size:15px}
+nav .on,.main{background:var(--purple);color:white}
+.brand{font-size:26px;letter-spacing:-1px;font-weight:900;display:flex;gap:9px;align-items:center}
+.brand svg{width:43px}
+.wrap{max-width:1100px;margin:10px auto;padding:0 16px 42px}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:22px;align-items:start}
+section,.box{background:white;border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:18px}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:27px}h2{font-size:20px}h3{font-size:16px}small,.muted{color:var(--gray);font-size:14px}
+.hero{position:relative;background:#242447;color:white;border-radius:24px;overflow:hidden;padding:28px;min-height:218px;margin-bottom:20px}.hero p{color:#dedbf9;font-size:14px}.hero h1{max-width:72%;margin-top:5px}.hero button{background:#a9f1da;color:#16443f;margin-top:10px}
+.hero svg{position:absolute;left:3%;top:12%;width:29%;max-height:165px}
+.between{justify-content:space-between;flex-wrap:wrap}.badge{color:var(--mint);background:#dff7ef;border-radius:12px;font-size:13px;font-weight:700;padding:4px 10px;width:fit-content}
+.track{position:relative;padding:2px 0 0}.node{display:flex;align-items:center;gap:19px;padding:14px 0;position:relative}.node:nth-child(even){margin-right:12%}.node i{border-radius:50%;width:63px;height:63px;background:#eeeafa;box-shadow:0 5px #d9d1f5;display:grid;place-items:center;font-style:normal;font-size:24px;flex-shrink:0}.node:first-child i{background:#7556dd;color:white;box-shadow:0 5px #4b31a1}.node button{text-align:right;background:transparent;color:var(--ink);padding:0}.node button small{display:block;font-weight:400}
+.bar{height:10px;background:#eef0f6;border-radius:12px;overflow:hidden;margin:14px 0}.bar b{display:block;height:100%;background:#36b795;border-radius:12px}
+.line{border-top:1px solid var(--line);padding:13px 0}
+.wide{width:100%;margin-top:10px}.center{max-width:730px;margin:auto}
+.choice{display:block;text-align:right;border:1px solid var(--line);width:100%;background:white;color:var(--ink);font-weight:500;margin:10px 0}
+.choice.on{border-color:var(--purple);background:#f1edff}
+select,input,textarea{background:#f6f7fc;color:var(--ink);max-width:100%;border:1px solid var(--line)}
+textarea{width:100%;margin:10px 0}
+#toast{display:none;position:fixed;bottom:20px;right:5%;width:90%;max-width:500px;background:#492940;color:white;padding:15px;border-radius:14px;z-index:3}
+.demo{color:#6d508c;background:#f0eafa;padding:9px 16px;border-radius:14px;font-size:14px;margin-bottom:15px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;margin:18px 0;line-height:2.2}
+details{margin:10px 0;padding:12px;background:#f6f7fb;border-radius:16px}summary{cursor:pointer;font-weight:700}
+@media(max-width:790px){.grid{display:block}header{flex-wrap:wrap;gap:8px;padding:12px 16px}nav{order:3;width:100%;justify-content:space-between}nav button{padding:8px;font-size:14px}.hero{padding:20px}.hero svg{top:26%}.hero h1{font-size:22px}.hero p{max-width:70%}section{padding:17px}.row{flex-wrap:wrap}.node{gap:13px}.node:nth-child(even){margin-right:5%}.node i{width:50px;height:50px}.demo{font-size:13px}}
+
+.scan{width:100%;display:block;cursor:zoom-in;border-radius:8px}
+.sheet{border:1px solid var(--line);overflow:auto;margin:10px 0 15px;direction:rtl;background:white}
+.scan.zoom{min-width:1300px;cursor:zoom-out}
+.row.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.answers button{padding:9px;text-align:center}
+.explain{background:#f0faf7;border-radius:14px;padding:12px 16px;margin:12px 0;line-height:2}
+.beats{display:flex;gap:7px;justify-content:center;margin:12px auto}
+.beats i{height:8px;flex:1;border-radius:20px;background:#e1e6f1}.beats .done{background:#31ac8f}.beats .current{background:#7556dd}
+#controls{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}#controls button{font-size:13px;padding:6px 13px}
+.node button{text-align:start}.node small{line-height:1.9}.node i.finished{background:#def6ec;color:#186454;box-shadow:0 4px #b3dbcc}
+@media(max-width:600px){.sheet{margin-inline:-14px}.center .text{font-size:17px}.answers button{font-size:14px}.node button{max-width:74%}.row.answers{gap:4px}}
+@media(max-width:790px){nav{gap:1px}nav button{padding:7px 4px;font-size:13px;white-space:nowrap}}@media(max-width:355px){nav{flex-wrap:wrap}}
+#term{width:100%;border:1px solid #dfe4f4;margin-bottom:12px}.result{width:100%;text-align:right;line-height:2;margin-block:6px}.result small{display:block;font-weight:400}.reader{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.1}
+</style>
+<header><div class="brand"><svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="15" fill="#6545ce"/><path d="M23 34Q9 32 10 19Q23 19 23 34" fill="#fff"/><path d="M25 28Q24 11 39 10Q40 25 25 28" fill="#a9f1da"/></svg>دانه</div>
+<nav><button onclick="home(0)">مسیر من</button><button onclick="home(1)">آزمون</button><button onclick="home(2)">برنامهٔ ماز</button><button onclick="home(3)">کارنامه</button><button onclick="home(4)">کتاب‌ها</button></nav><div id="score" class="badge"></div></header>
+<div class="wrap"><div id="demo"></div><main></main></div><div id="toast" role="alert"></div>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let data,nodes,timer,session,index,choice,started,toast,rev,filter="",blockCount=0,finalResult;
+async function call(action,args={}){let r=await fetch('/action',{method:'POST',headers:{'X-Konkoor':'1','Content-Type':'application/json'},body:JSON.stringify({action,args})});let x=await r.json();if(!r.ok){notice(x.error);throw Error(x.error)}return x}
+function notice(msg){clearTimeout(toast);$('#toast').textContent=msg;$('#toast').style.display='block';toast=setTimeout(()=>$('#toast').style.display='none',5000)}
+const art='<svg viewBox="0 0 180 160"><circle cx="90" cy="80" r="68" fill="#3a376b"/><g stroke="#bcb6f9" fill="none" stroke-width="2"><ellipse cx="91" cy="82" rx="82" ry="32" transform="rotate(-32 91 82)"/><path d="M19 39h14M26 32v14M145 18v20m-10-10h20"/></g><path d="M87 132Q87 70 110 52" stroke="#95eaca" stroke-width="7" fill="none"/><path d="M90 104Q39 101 41 56Q90 51 90 104" fill="#65d6ba"/><path d="M96 72Q93 24 137 29Q144 72 96 72" fill="#b2fadd"/><circle cx="28" cy="128" r="8" fill="#ffca75"/><circle cx="148" cy="95" r="5" fill="#ffca75"/></svg>';
+const bar=n=>'<div class="bar"><b style="width:'+Math.min(100,n)+'%"></b></div>',back='<button onclick="home(0)">بازگشت به مسیر</button>';
+async function home(tab=0){
+ clearInterval(timer);data=await call('state');let p=data.profile;nodes=p.nodes;let next=nodes.findIndex(n=>!n.needs.length&&(n.pending||n.available));if(next<0)next=0;window.scrollTo(0,0);
+ document.querySelectorAll('nav button').forEach((b,i)=>b.className=tab==i?'on':'');
+ $('#score').textContent='سطح '+fa(p.level)+'  ·  '+fa(p.xp)+' امتیاز';
+ $('#demo').innerHTML=data.demo?'<div class="row between demo">نسخهٔ خصوصی ۰٫۲ · ۷۳ تست زیست و شیمی · ۱۴ درس کوتاه<a href="/package" download="konkoor-mcp.zip">دانلود سرور MCP ↓</a></div>':'';
+ const active=data.active?'<button class="main wide" onclick="resume()">ادامهٔ جلسهٔ باز</button>':'';
+ let a=p.exam,plan=data.plan;
+ if(tab===0)main.innerHTML='<div class="grid"><div><div class="hero">'+art+'<p>قدم بعدی تو</p><h1>'+esc(nodes[next]?.title||'هنوز درسی وارد نشده')+'</h1><p>'+esc(nodes[next]?.chapter||'بستهٔ آموزشی را وارد کن')+'</p>'+(active|| (nodes.length?'<button onclick="lesson('+next+')">'+(nodes[next].pending?'شروع یادگیری':'ادامهٔ تمرین')+' ←</button>':''))+'</div><section><div class="row between"><h2>مسیر یادگیری</h2><span class="badge">'+fa(nodes.length)+' مبحث</span></div><div id="controls"></div><div class="track">'+nodes.map((n,i)=>'<div class="node"><i class="'+(!n.pending?'finished':'')+'">'+fa(i+1)+'</i><button onclick="lesson('+i+')">'+esc(n.title)+'<small>'+esc(n.subject)+' · '+fa(n.step)+' از '+fa(n.steps)+' گام  ·  '+fa(n.questions)+' تست  ·  '+fa(n.due)+' مرور</small></button></div>').join('')+'</div></section></div><aside><section><div class="row between"><h2>هدف امروز</h2><b>'+fa(p.today)+' از ۵</b></div>'+bar(p.today*20)+'<p class="muted">'+(p.today>=5?'هدف امروز کامل شد. کمی استراحت کن.':'هر پاسخ یک قدم است. اشتباه‌ها را مرور کن.')+'</p>'+(active||'<button class="wide" onclick="start()">تمرین هوشمند</button>')+'</section><section><div class="row between"><h2>برنامهٔ امروز</h2><select id="duration" onchange="replan(this.value)"><option value="30">۳۰ دقیقه</option><option value="75">۷۵ دقیقه</option><option value="165">۱۶۵ دقیقه</option></select></div><div id="tasks">'+plan.tasks.map(t=>'<div class="line"><b>'+esc(t.title)+'</b><br><small>'+esc(t.action)+' · '+fa(t.minutes)+' دقیقه</small></div>').join('')+'<small>'+esc(plan.notice)+'</small></div></section>'+(a?'<section><small>'+esc(a.name)+'</small><h2>'+fa(a.date)+'</h2><button onclick="home(2)">دیدن بودجه‌بندی</button></section>':'')+'</aside></div>';
+ if(tab===1)main.innerHTML='<section class="center"><h1>آزمون زمان‌دار</h1><p>هر سه پاسخ غلط، امتیاز یک پاسخ درست را کم می‌کند. پاسخ سفید نمره منفی ندارد. اگر بانک کوچک باشد، همهٔ تست‌های موجود می‌آید.</p>'+(active||'<label>محدوده <select id="scope"><option value="-1">کل بانک</option><option value="-2">آزمون پیش رو</option>'+nodes.map((n,i)=>'<option value="'+i+'">'+esc(n.title)+'</option>').join('')+'</select></label><p></p><div class="row"><label>تعداد <input id="count" type="number" value="5" min="1" max="200"></label><label>دقیقه <input type="number" id="minutes" min="1" max="300" value="5"></label></div><button class="main wide" onclick="exam()">شروع آزمون</button>')+'</section>';
+ if(tab===2)main.innerHTML='<section class="center"><h1>ماز · دوازدهم تجربی</h1><small>۱۴۰۵ تا ۱۴۰۶ · خلاصهٔ صفحات ۵ تا ۷ · دو جامع دیگر بدون تاریخ</small>'+data.calendar.map(m=>'<details '+(m.stage===a?.stage?'open':'')+'><summary>مرحلهٔ '+fa(m.stage)+' · '+fa(m.date)+'</summary>'+Object.entries(m.scope).map(([k,v])=>'<p><b>'+esc(k)+'</b> · '+esc(v)+'</p>').join('')+'</details>').join('')+'</section>';
+ if(tab===3)main.innerHTML='<section class="center"><h1>کارنامهٔ یادگیری</h1><p>تخمین تسلط با پاسخ‌های بیشتر تغییر می‌کند. '+fa(p.high_confidence_misses)+' خطا با اطمینان بالا در '+fa(p.evidence)+' پاسخ اخیر بدون راهنما.</p>'+nodes.map(n=>'<div class="line">'+esc(n.title)+' · '+(n.mastery===null?'هنوز نسنجیده':fa(Math.round(n.mastery*100))+'٪')+bar(100*n.mastery)+'<small>'+fa(n.attempts)+' پاسخ · '+fa(n.due)+' مرور در انتظار</small></div>').join('')+'<h2>الگوی خطاها</h2>'+p.errors.map(x=>'<p>'+esc(x.error)+' · '+fa(x.n)+'</p>').join('')+'</section>';
+ if(tab===0){
+  $('#controls').innerHTML=['همه',...new Set(nodes.map(n=>n.subject))].map((s,i)=>'<button data-filter="'+i+'">'+esc(s)+'</button>').join('');
+  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter=='0'?'':b.textContent;filterTrack()});filterTrack();renderTasks(plan)
+ }
+ if(tab===4){
+  if(data.active){main.innerHTML='<section class="center">برای جست‌وجو ابتدا جلسه را تمام کن.'+active+'</section>';return}
+  let books=await call('books')
+  main.innerHTML='<section class="center"><h1>کتابخانهٔ من</h1><small>'+fa(books.length)+' کتاب · شماره‌ها بر اساس صفحهٔ PDF هستند. متن استخراج‌شده ممکن است در فرمول و جدول خطا داشته باشد.</small><p></p><input id="term" placeholder="مثلاً الکتریسیته" maxlength="120" aria-label="عبارت جست‌وجو"><button class="main wide" onclick="searchBooks()">جست‌وجو در متن</button><div id="matches"></div><details><summary>فهرست کتاب‌ها</summary>'+books.map(b=>'<p>'+esc(b.title)+' · '+fa(b.total)+' صفحه</p>').join('')+'</details></section>';
+  $('#term').onkeydown=e=>{if(e.key==='Enter')searchBooks()}
+ }
+ if(tab===3)main.insertAdjacentHTML('beforeend','<section class="center"><h2>دفتر خطاهای باز</h2>'+data.mistakes.map(m=>'<details><summary>'+esc(m.source)+'</summary>'+esc(m.error)+'<p>'+esc(m.guidance)+'</p></details>').join('')+(data.mistakes.length?'':'<small>خطای باز برای نمایش نداریم.</small>')+'</section>')
+}
+async function searchBooks(){
+ let q=$('#term').value.trim(),target=$('#matches');if(!q)return;
+ let hits=await call('search',{query:q,limit:12});
+ target.innerHTML=hits.length?hits.map((r,i)=>'<button class="result">'+esc(r.title)+' · صفحهٔ '+fa(r.p)+'<small>'+esc(r.excerpt)+'</small></button><div class="reader" hidden></div>').join(''):'<p>نتیجه‌ای پیدا نشد. یک واژهٔ کوتاه‌تر امتحان کن.</p>'
+ target.querySelectorAll('button').forEach((button,i)=>button.onclick=async()=>{
+  let panel=button.nextElementSibling,hit=hits[i];panel.hidden=!panel.hidden;
+  if(!panel.hidden&&!panel.textContent){
+    let offset=0;
+    do{let page=await call('page',{book:hit.book,page:hit.p,offset});panel.textContent+=page.body;offset+=5000;if(offset>=page.length)break}while(offset<50000)
+  }
+ })
+}
+function filterTrack(){document.querySelectorAll('.node').forEach((n,i)=>n.hidden=false);document.querySelectorAll('.node').forEach((n,i)=>n.style.display=filter&&nodes[i].subject!==filter?'none':'flex');document.querySelectorAll('[data-filter]').forEach(b=>b.className=(filter?filter===b.textContent:b.dataset.filter==='0')?'main':'')}
+function renderTasks(p){$('#tasks').innerHTML=p.tasks.map(t=>'<div class="line"><b>'+esc(t.title)+'</b><br><small>'+esc(t.action)+' · '+fa(t.minutes)+' دقیقه'+(t.practice?' · '+esc(t.practice.stage)+' · '+fa(t.practice.count)+' تست':'')+'</small></div>').join('')+'<small>'+esc(p.notice)+'</small>'+(p.uncovered_subjects.length?'<details><summary>کمبود تست در بودجه</summary>'+p.uncovered_subjects.map(esc).join('، ')+'</details>':'')}
+async function replan(minutes){renderTasks(await call('plan',{minutes:+minutes}))}
+async function lesson(i,action='open',choice=null){
+ let t=await call('guided',{topic:nodes[i].id,action,choice,expected:action=='open'?null:rev});rev=t.revision;
+ let retrieve=t.state==='retrieve',done=t.state==='complete';
+ let next=done?await call('suggest',{topic:t.topic}):null;
+ let buttons=retrieve?t.options.map((o,j)=>'<button class="choice" onclick="lesson('+i+',\'respond\','+(j+1)+')">'+esc(o)+'</button>').join(''):done?
+ (next.action==='timed'?'<button onclick="timed('+i+')">آزمون مرحله‌ای</button>':'')+
+ (next.next_id?'<button class="main" onclick="start('+i+')">تمرین این مبحث</button>':'<p>در حال حاضر تست تازه یا سررسیدشده نداریم.</p>')+
+ '<button onclick="lesson('+i+',\'again\')">مرور درس</button>':'<button class="main" onclick="lesson('+i+',\'next\')">فهمیدم، ادامه</button>';
+ main.innerHTML='<section class="center"><div class="row between"><span class="badge">'+esc(t.role)+'</span><small>گام '+fa(t.step)+' از '+fa(t.total)+'</small></div>'+bar(100*t.step/t.total)+'<h1>'+esc(t.title)+'</h1>'+(t.feedback?'<div class="explain">'+(t.passed?'درست بود. ':'دوباره بررسی کنیم. ')+esc(t.feedback)+'</div>':'')+'<p class="text">'+esc(t.text)+'</p><small>'+esc(t.source)+'</small>'+(done?'<p>'+esc(next.why)+'</p>':'')+'<div class="row">'+buttons+back+'</div></section>';window.scrollTo(0,0)
+}
+async function timed(i){run(await call('timed',{topic:nodes[i].id}))}
+function scan(q,sid){return '<br><small>برای بزرگ‌نمایی روی سؤال بزن.</small><div class="sheet"><img class="scan" alt="تصویر تست" onclick="this.classList.toggle(\'zoom\')" src="/question/'+encodeURIComponent(sid)+'/'+encodeURIComponent(q.id)+'"></div>'}
+function beats(s){return '<div class="beats">'+[1,2,3,4,5].map(n=>'<i class="'+(n<s.beat?'done':n===s.beat?'current':'')+'"></i>').join('')+'</div><div class="row between"><b>'+esc(s.phase)+' · '+fa(s.beat)+' از ۵</b><small>'+esc(s.support)+'</small></div><details><summary>چرا این تست؟</summary>'+esc(s.why)+'<p>پاسخ مستقل ثبت‌شده برای این مبحث · '+fa(s.sampled)+'</p></details>'}
+async function resume(){run(await call('resume',{sid:data.active}))}
+async function start(i,keep=false){if(!keep)blockCount=0;run(await call('start',{topic:nodes[i]?.id||null}))}
+async function exam(){let i=+$('#scope').value,seconds=+$('#minutes').value*60;if(seconds<1)return notice('مدت آزمون را مشخص کن');run(await call('start',{count:+$('#count').value,topic:nodes[i]?.id||null,exam_scope:i===-2,seconds}))}
+function run(x){if(x.closed)return report(x);session=x;index=0;render();if(x.mode==='exam'){let end=Date.now()+x.remaining*1000;timer=setInterval(async()=>{let n=Math.max(0,Math.ceil((end-Date.now())/1000));if($('#clock'))$('#clock').textContent=fa(Math.floor(n/60)+':'+String(n%60).padStart(2,'0'));if(!n){clearInterval(timer);report(await call('close',{sid:x.session}))}},300)}}
+function flags(){try{return JSON.parse(localStorage.getItem('flag.'+session.session)||'[]')}catch{return []}}
+function mark(){let ids=new Set(flags());if(ids.has(index))ids.delete(index);else ids.add(index);localStorage.setItem('flag.'+session.session,JSON.stringify([...ids]));$('#mark').textContent=ids.has(index)?'★ نشان‌دار':'☆ نشان‌گذاری'}
+function sheet(){let f=flags();return '<div class="row"><button id="mark" onclick="mark()">'+(f.includes(index)?'★ نشان‌دار':'☆ نشان‌گذاری')+'</button>'+(index?'<button onclick="jump('+(index-1)+')">→ قبلی</button>':'')+'</div><details><summary>پاسخ‌برگ · '+fa(session.questions.filter(q=>q.selected).length)+' پاسخ ثبت‌شده</summary><p>برای تغییر پاسخ، شمارهٔ تست را بزن.</p><div class="row" style="flex-wrap:wrap">'+session.questions.map((q,i)=>'<button onclick="jump('+i+')">'+(f.includes(i)?'★ ':'')+fa(i+1)+' · '+(q.selected?fa(q.selected):'سفید')+'</button>').join('')+'</div></details>'}
+function jump(i){let q=session.questions[index];if((choice!==(q.selected||0)||$('#reason').value!==(q.reason||'')||+$('#confidence').value!==(q.confidence||2))&&!confirm('تغییرات این سؤال ثبت نشده‌اند. بدون ثبت جابه‌جا شوی؟'))return;index=i;render()}
+function render(){window.scrollTo(0,0);let q=session.questions[index],exam=session.mode==='exam';choice=q.selected||0;started=Date.now();main.innerHTML='<section class="center"><div class="row between"><b>تست '+fa(index+1)+' از '+fa(session.questions.length)+'</b><span class="badge" id="clock">'+(exam?'زمان باقی‌مانده':'تمرین')+'</span></div>'+(exam?sheet():'')+(session.recommendation?beats(session.recommendation):'')+(q.asset?scan(q,session.session)+'<div class="row answers">':'<p class="text">'+esc(q.stem)+'</p>')+q.options.map((o,i)=>'<button class="choice '+(choice==i+1?'on':'')+'" onclick="selectChoice('+i+')">'+(q.asset?fa(i+1):fa(i+1)+' . '+esc(o))+'</button>').join('')+(q.asset?'</div>':'')+'<small>'+esc(q.source)+' · دشواری '+fa(q.difficulty)+' از ۵</small><p></p><label>اطمینان <select id="confidence"><option value="1">حدس</option><option value="2" selected>نسبی</option><option value="3">مطمئن</option></select></label><textarea id="reason" placeholder="چرا این گزینه را انتخاب کردی؟ (اختیاری)"></textarea><div class="row"><button class="main" onclick="submitAnswer()">'+(exam?'ثبت و ادامه':'بررسی پاسخ')+'</button>'+(exam?'<button onclick="endExam()">پایان آزمون</button>':'<button onclick="hint()">راهنما</button>')+'<button onclick="home()">خروج با پاسخ‌های ثبت‌شده</button></div><p id="tip"></p></section>';$('#confidence').value=q.confidence||2;$('#reason').value=q.reason||''}
+function selectChoice(i){choice=choice===i+1?0:i+1;document.querySelectorAll('.choice').forEach((e,j)=>e.classList.toggle('on',j+1==choice))}
+async function hint(){$('#tip').textContent=await call('hint',{sid:session.session})}
+async function submitAnswer(){let x=await call('answer',{sid:session.session,qid:session.questions[index].id,choice,confidence:+$('#confidence').value,seconds:(session.questions[index].seconds||0)+Math.round((Date.now()-started)/1000),reason:$('#reason').value});if(x.closed)return report(x);session=x;index=(index+1)%x.questions.length;render();if(index===0)notice('همهٔ تست‌ها نمایش داده شدند. پاسخ‌ها را مرور کن یا پایان آزمون را بزن.')}
+async function endExam(){if(confirm('فقط پاسخ‌های ثبت‌شده محاسبه می‌شوند. آزمون تمام شود؟'))report(await call('close',{sid:session.session}))}
+async function feedback(i,b){
+ let box=b.nextElementSibling,q=finalResult.details[i];
+ if(!confirm('ارسال متن تست، پاسخ، یادداشت و گام‌های درس'+(q.asset&&data.vision?' و تصویر تست':'')+' برای ارائه‌دهندهٔ مدل؟ ممکن است هزینه داشته باشد.'))return;
+ b.disabled=true;
+ try{let f=await call('feedback',{sid:finalResult.session,qid:q.id});box.textContent=(f.unverified?'تحلیل مدل، نیازمند بررسی':'راهنمای محلی')+' · '+[f.evidence,f.possible_error,f.next_step].join(' ')}finally{b.disabled=false}
+}
+async function report(x){finalResult=x;clearInterval(timer);window.scrollTo(0,0);main.innerHTML='<section class="center"><span class="badge">'+fa(x.xp)+' امتیاز</span><h1>'+fa(x.percent)+'٪</h1><p>'+fa(x.correct)+' درست · '+fa(x.wrong)+' غلط · '+fa(x.blank)+' سفید</p>'+(session?.mode==='exam'?'<details><summary>تحلیل پاسخ‌برگ</summary><p>اگر همهٔ غلط‌ها را سفید می‌گذاشتی، درصدت '+fa(Math.round(10000*x.correct/x.details.length)/100)+' بود. این عدد فرضی است.</p><p>'+fa(x.details.filter(d=>!d.correct&&d.choice&&d.confidence===3).length)+' خطای مطمئن · '+fa(x.details.filter(d=>d.seconds>d.target).length)+' پاسخ دیرتر از هدف</p></details><h2>پاسخ‌نامه</h2>':'')+x.details.map((d,i)=>'<div class="line"><b>تست '+fa(i+1)+' · پاسخ درست '+fa(d.answer)+' · پاسخ تو '+fa(d.choice||'سفید')+'</b>'+(d.asset?scan(d,x.session):'')+'<p>'+esc(d.explanation)+'</p>'+(d.repair_step?'<div class="explain">'+esc(d.repair_step)+'</div>':'')+'<small>'+esc(d.error)+' · '+esc(d.key_source)+'</small>'+(data.coach?'<br><button onclick="feedback('+i+',this)">توضیح با هوش مصنوعی</button><p></p>':'')+'</div>').join('')+back+'</section>';
+if(x.details.length===1&&session?.mode==='practice'){
+ blockCount++;let d=x.details[0],i=nodes.findIndex(n=>n.id===d.topic),s=await call('suggest',{topic:d.topic});
+ main.querySelector('section')?.insertAdjacentHTML('beforeend','<p class="muted">'+esc(s.why)+'</p>'+(blockCount>=5?'<p>پنج تمرین تمام شد. زمان خوبی برای یک استراحت کوتاه است.</p>':'')+(s.repair?'<button class="wide" onclick="lesson('+i+',\'again\')">مرور مثال و رفع خطا</button>':'')+(s.next_id&&blockCount<5?'<button class="main wide" onclick="start('+i+',true)">تست بعدی ←</button>':''))
+}}
+home()
+</script></html>
