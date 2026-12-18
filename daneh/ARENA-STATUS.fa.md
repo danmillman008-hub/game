@@ -56,12 +56,49 @@
 - شروع چرخه اکنون needs را از `study.priorities` اجرا می‌کند و نمی‌تواند پیش‌نیاز را دور بزند. تست‌ها weight ماز را تا `next_move` و plan و سؤال due را تا repair/retry دنبال می‌کنند.
 - آخرین اجرا: `uv run pytest -q` → **38 passed**؛ DOM E2E و `node --check` نیز PASS.
 
-## نقشهٔ اجرا
+## checkpoint ۵ — نصب تکرارپذیر و اعتبارسنجی clean-room
 
-1. اعتبارسنجی جداگانهٔ سؤال و کلید، ادامهٔ import و جداسازی پاسخ کمک‌دار.
-2. چرخه‌های پایدار A و B با سنجش مستقل و سؤال متفاوت و FSRS با ساعت کنترل‌شده.
-3. ارزیابی synthetic انتخاب سؤال در برابر baseline و گزارش اطمینان پایین.
-4. وضعیت مشترک MCP/UI، پوشش شمارشی، RTL و رفتار مربی بدون کلید.
-5. نصب قفل‌شده، تست‌های واقعی کلاینت/HTTP و گزارش نهایی شواهد.
+- checkpoint قبلی: `d45716e03a0af334381c87748413358b4aa5114a`.
+- `install.py` اکنون `uv==0.14.0` را در `.uv-tool` پین و `uv sync --locked` را اجرا می‌کند. حالت عادی در source-only archive پیش از هر نوشتن یا دانلود بانک، **BLOCKED** می‌شود.
+- اجرای واقعی `python install.py --demo --test` موفق بود. در کپی تازهٔ `/tmp/daneh-final-clean` بدون محیط‌های قبلی نیز نصب از صفر، ساخت demo و config بدون secret موفق بود.
+- نتیجهٔ همان کپی تازه: **40 passed**، `npm ci` موفق، DOM E2E مسیر B موفق، compileall موفق، گزارش سیاست byte-for-byte تعیین‌پذیر و کلاینت واقعی MCP با **28 ابزار** موفق.
+- benchmark کاملاً synthetic: ۱۰۰۰۰۰ سؤال در 5.59s و ۱۰۰۰۰ صفحه در 3.15s؛ این زمان‌ها و تعداد، بانک یا پوشش واقعی را اثبات نمی‌کنند.
 
-این فایل در هر checkpoint به‌روز می‌شود؛ وضعیت نهایی فقط بر اساس خروجی دستورها تکمیل می‌شود.
+## ماتریس تحویل
+
+| بخش | وضعیت | شواهد و محدودیت |
+|---|---|---|
+| ۱. import و سؤال/کلید | **کد DONE / دادهٔ واقعی BLOCKED** | ادامهٔ PDF/OCR/extraction، تأیید دوتایی هر سؤال و تست PDF خراب پاس است؛ بانک خصوصی وجود ندارد. |
+| پوشش چهار درس | **شمارش محلی DONE / درصد واقعی BLOCKED** | demo فقط زیست ۳ درس و ۶ تست دارد؛ شیمی/فیزیک/ریاضی رکورد محلی ندارند. `coverage_percent=null`. |
+| ۲. چرخهٔ A/B | **DONE با fixture ساختگی** | هر دو مسیر، reload/revision، جداسازی کمک، retry و FSRS با ساعت کنترل‌شده تست شده‌اند. |
+| ۳. انتخاب سؤال و مسیر بعدی | **evaluation synthetic DONE / اعتبار بیرونی BLOCKED** | baseline و paired CI گزارش شده؛ اطمینان پایین و `real_world_effect=null`. پیش‌نیاز، due و ماز به next_move وصل است. |
+| ۴. MCP و UI | **HTTP/MCP و DOM E2E DONE / مرورگر گرافیکی BLOCKED** | وضعیت مشترک واقعی، RTL و مربی بدون کلید تست شده؛ jsdom جای chromium/firefox نیست. |
+| ۵. نصب و تحویل | **DONE برای source+demo** | نصب clean-room، ۴۰ تست، ۲۸ ابزار MCP و DOM E2E پاس است؛ آزمون‌های وابسته به دادهٔ خصوصی اجرا نشده‌اند. |
+
+## الزامات دادهٔ واقعی برای تکمیل موارد BLOCKED
+
+1. انتقال صریح و مجاز از طرف مالک برای منبع‌ها و کلیدهای بازبینی‌شدهٔ هر چهار درس؛ تا آن زمان هیچ فایل دیگری از Drive خوانده نمی‌شود.
+2. نگاشت نسخه‌دار مباحث به سرفصل رسمی/بودجه و fixtureهای قابل‌انتشار برای آزمون‌های وابسته.
+3. پاسخ‌های مستقل کافی و پروتکل holdout برای ارزیابی بیرونی؛ simulation فعلی جای آن را نمی‌گیرد.
+4. برای بستن محدودیت رابط، اجرای همان `tests/ui_smoke.mjs` در chromium/firefox واقعی با automation مجاز؛ نتیجهٔ jsdom به‌عنوان مرورگر واقعی ثبت نمی‌شود.
+
+## دستورهای اجرا
+
+```bash
+cd /home/user/game/daneh
+uv sync --locked --extra test
+uv run pytest -q
+npm ci
+uv run npm run test:ui
+uv run python tests/replay.py --output docs/policy-evaluation.json
+python install.py --demo --test
+```
+
+برای پیش‌نمایش فقط با دادهٔ ساختگی و در sandbox مورد اعتماد:
+
+```bash
+KONKOOR_HOME="$PWD/demo-data" KONKOOR_PREVIEW=1 \
+  uv run konkoor web --host 0.0.0.0 --port 8765
+```
+
+SHA هر checkpoint با `git log --oneline -- daneh` قابل بازبینی است. هیچ push، PR، merge، release یا عملیات نوشتن در Drive انجام نشده است. گام بعدی فقط پس از رفع صریح محدودیت داده/مرورگر توسط مالک انجام می‌شود؛ در حال حاضر موارد BLOCKED بالا باز می‌مانند.

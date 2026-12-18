@@ -47,6 +47,7 @@ def main():
     sub.add_argument("query")
     sub = commands.add_parser("web")
     sub.add_argument("--port", type=int, default=8765)
+    sub.add_argument("--host", default="127.0.0.1")
     a = p.parse_args()
     match a.action:
         case "serve":
@@ -56,7 +57,7 @@ def main():
         case "web":
             from .web import run
 
-            return run(port=a.port)
+            return run(port=a.port, host=a.host)
         case "info":
             out = dict(
                 home=str(home()),

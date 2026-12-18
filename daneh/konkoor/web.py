@@ -157,5 +157,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def run(port=8765, host="127.0.0.1"):
+    if host not in ("127.0.0.1", "localhost", "::1") and os.getenv(
+        "KONKOOR_PREVIEW"
+    ) != "1":
+        raise ValueError("اتصال غیرlocal فقط با KONKOOR_PREVIEW=1 مجاز است")
     print(f"http://{host}:{port}", flush=True)
     HTTPServer((host, port), Handler).serve_forever()
