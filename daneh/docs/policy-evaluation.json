@@ -1,0 +1,127 @@
+{
+  "schema": "daneh-synthetic-policy-evaluation-v1",
+  "evidence": "SYNTHETIC_SIMULATION_ONLY",
+  "confidence": "LOW_SYNTHETIC_ONLY",
+  "real_world_effect": null,
+  "real_coverage_percent": null,
+  "seed": 1405,
+  "learners_per_level": 60,
+  "items_per_learner": 24,
+  "baseline": "fixed difficulty 3",
+  "adaptive": "the same policy.difficulty_utility used by item pick",
+  "response_model": "0.24 + 0.73 / (1 + exp(-1.13 * (skill - 0.92 * (d - 3))))",
+  "caveat": "اعداد فقط از یادگیرنده و پاسخ‌های مصنوعی با seed ثابت آمده‌اند. CI عدم‌قطعیت simulation را توصیف می‌کند، نه تعمیم به داوطلب واقعی.",
+  "levels": {
+    "weak": {
+      "skill": -1.5,
+      "adaptive": {
+        "sample_size": 1440,
+        "mean_difficulty": 1.1826,
+        "mean_target_gap": 0.1028,
+        "brier": 0.2371,
+        "brier_standard_error": 0.005,
+        "hard_item_ratio": 0.0007,
+        "simulated_success_ratio": 0.6396
+      },
+      "baseline_fixed_d3": {
+        "sample_size": 1440,
+        "mean_difficulty": 3,
+        "mean_target_gap": 0.3912,
+        "brier": 0.2363,
+        "brier_standard_error": 0.0027,
+        "hard_item_ratio": 0,
+        "simulated_success_ratio": 0.3542
+      },
+      "paired_target_gap": {
+        "mean_adaptive_minus_baseline": -0.2884,
+        "normal_approximation_ci95": [
+          -0.3035,
+          -0.2734
+        ],
+        "interpretation": "منفی به نفع adaptive فقط در همین response model ساختگی است"
+      },
+      "paired_brier": {
+        "mean_adaptive_minus_baseline": 0.0008,
+        "normal_approximation_ci95": [
+          -0.0119,
+          0.0134
+        ],
+        "interpretation": "منفی به نفع adaptive فقط در همین response model ساختگی است"
+      }
+    },
+    "middle": {
+      "skill": 0.0,
+      "adaptive": {
+        "sample_size": 1440,
+        "mean_difficulty": 1.8403,
+        "mean_target_gap": 0.0369,
+        "brier": 0.1637,
+        "brier_standard_error": 0.0051,
+        "hard_item_ratio": 0.025,
+        "simulated_success_ratio": 0.7792
+      },
+      "baseline_fixed_d3": {
+        "sample_size": 1440,
+        "mean_difficulty": 3,
+        "mean_target_gap": 0.2356,
+        "brier": 0.2529,
+        "brier_standard_error": 0.0026,
+        "hard_item_ratio": 0,
+        "simulated_success_ratio": 0.5993
+      },
+      "paired_target_gap": {
+        "mean_adaptive_minus_baseline": -0.1987,
+        "normal_approximation_ci95": [
+          -0.2151,
+          -0.1823
+        ],
+        "interpretation": "منفی به نفع adaptive فقط در همین response model ساختگی است"
+      },
+      "paired_brier": {
+        "mean_adaptive_minus_baseline": -0.0891,
+        "normal_approximation_ci95": [
+          -0.0968,
+          -0.0815
+        ],
+        "interpretation": "منفی به نفع adaptive فقط در همین response model ساختگی است"
+      }
+    },
+    "strong": {
+      "skill": 1.5,
+      "adaptive": {
+        "sample_size": 1440,
+        "mean_difficulty": 2.6389,
+        "mean_target_gap": 0.0332,
+        "brier": 0.1305,
+        "brier_standard_error": 0.0039,
+        "hard_item_ratio": 0.2271,
+        "simulated_success_ratio": 0.8625
+      },
+      "baseline_fixed_d3": {
+        "sample_size": 1440,
+        "mean_difficulty": 3,
+        "mean_target_gap": 0.127,
+        "brier": 0.1485,
+        "brier_standard_error": 0.0044,
+        "hard_item_ratio": 0,
+        "simulated_success_ratio": 0.8681
+      },
+      "paired_target_gap": {
+        "mean_adaptive_minus_baseline": -0.0938,
+        "normal_approximation_ci95": [
+          -0.0985,
+          -0.0891
+        ],
+        "interpretation": "منفی به نفع adaptive فقط در همین response model ساختگی است"
+      },
+      "paired_brier": {
+        "mean_adaptive_minus_baseline": -0.0181,
+        "normal_approximation_ci95": [
+          -0.0276,
+          -0.0085
+        ],
+        "interpretation": "منفی به نفع adaptive فقط در همین response model ساختگی است"
+      }
+    }
+  }
+}

@@ -105,6 +105,12 @@ def start(topic, path):
     with db(True) as c:
         if topic not in read(c, "topics"):
             raise ValueError("مبحث پیدا نشد")
+        _, nodes = study.priorities(c)
+        node = next(n for n in nodes if n["id"] == topic)
+        if node["needs"]:
+            raise ValueError(
+                "ابتدا پیش‌نیاز را کامل کن: " + ", ".join(node["needs"])
+            )
         active = c.execute("select id from sessions where closed=0").fetchone()
         if active:
             raise ValueError("ابتدا جلسهٔ باز را ادامه بده یا ببند " + active[0])

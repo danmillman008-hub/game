@@ -135,6 +135,18 @@ def state(rows, stamp):
     )
 
 
+def difficulty_utility(profile, d, has_history, exam=False):
+    """The exact non-review utility used by pick and synthetic evaluation."""
+    p, info = profile["scores"][d]
+    target = 0.65 if exam else profile["target"]
+    value = -abs(p - target) + 0.55 * info
+    if not has_history and not exam:
+        value -= 0.22 * (d - 1)
+    if not exam and d >= 4 and not profile["challenge_ready"]:
+        value -= 0.2
+    return value
+
+
 def pick(c, node, count, exam, stamp, exclude=()):
     k = node["id"]
     excluded = set(exclude)
@@ -153,12 +165,7 @@ def pick(c, node, count, exam, stamp, exclude=()):
             (k, d, amount),
         ).fetchall()
         for (q,) in fresh:
-            target = 0.65 if exam else profile["target"]
-            utility = -abs(p - target) + 0.55 * info
-            if not rows and not exam:
-                utility -= 0.22 * (d - 1)
-            if not exam and d >= 4 and not profile["challenge_ready"]:
-                utility -= 0.2
+            utility = difficulty_utility(profile, d, bool(rows), exam)
             ranked.append((utility, q, p, d, False))
     if node["due"] or exam:
         from fsrs import Card, Scheduler

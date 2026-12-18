@@ -173,3 +173,9 @@ def test_fsrs_due_selection_uses_controlled_clock(monkeypatch):
     at_due = selection_at(due)
     assert at_due[0][0] == qid
     assert at_due[0][3] is True
+
+    complete_lesson("demo.cell")
+    suggestion = pathway.suggest("demo.cell")
+    assert suggestion["review"] is True
+    assert suggestion["next_id"] == qid
+    assert suggestion["action"] == "repair"  # repair precedes the due retry

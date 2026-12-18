@@ -47,6 +47,15 @@
 - `uv run npm run test:ui` بعد از `npm ci` → **PASS** برای RTL، شمارش زنده، پوشش و کل چرخهٔ B روی jsdom + HTTP واقعی؛ تشخیصی `demo.q0` و مستقل `demo.q1`.
 - **هنوز BLOCKED:** این jsdom است، نه chromium/firefox؛ automation مرورگر گرافیکی انجام نشده و ادعای آن نمی‌شود.
 
+## checkpoint ۴ — ارزیابی سیاست و مسیر بعدی
+
+- checkpoint قبلی: `334c77496d46ab32866bcb0257ef97ea43b36817`.
+- `policy.difficulty_utility` مشترک بین انتخاب واقعی و evaluation است؛ baseline دشواری ثابت ۳ با common random numbers و seed ثابت مقایسه شد.
+- سطح ضعیف: میانگین دشواری 1.1826 در برابر 3؛ gap برابر 0.1028 در برابر 0.3912. تفاوت paired مقدار Brier فقط +0.0008 با CI۹۵ [-0.0119, 0.0134] است، بنابراین نتیجهٔ Brier نامقطعی است.
+- گزارش کامل: `docs/policy-evaluation.json` و `docs/policy-evaluation.fa.md`؛ `real_world_effect=null` و اطمینان `LOW_SYNTHETIC_ONLY`.
+- شروع چرخه اکنون needs را از `study.priorities` اجرا می‌کند و نمی‌تواند پیش‌نیاز را دور بزند. تست‌ها weight ماز را تا `next_move` و plan و سؤال due را تا repair/retry دنبال می‌کنند.
+- آخرین اجرا: `uv run pytest -q` → **38 passed**؛ DOM E2E و `node --check` نیز PASS.
+
 ## نقشهٔ اجرا
 
 1. اعتبارسنجی جداگانهٔ سؤال و کلید، ادامهٔ import و جداسازی پاسخ کمک‌دار.
