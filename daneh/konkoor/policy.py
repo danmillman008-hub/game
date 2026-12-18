@@ -74,8 +74,12 @@ def evidence(rows):
 def state(rows, stamp):
     weights = distribution(rows, stamp)
     first = evidence(rows)
-    valid = [r for r in first if not r["hint"] and r["choice"]]
-    independent = sum(bool(r["ok"] and r["confidence"] != 1) for r in valid)
+    valid = [
+        r
+        for r in first
+        if not r["hint"] and r["choice"] and (r["confidence"] or 1) > 1
+    ]
+    independent = sum(bool(r["ok"]) for r in valid)
     speed = [r["secs"] / r["target"] for r in valid if r["secs"] and r["ok"]]
     two_misses = len(rows) >= 2 and all(not r["ok"] for r in rows[:2])
     helped = bool(rows and (rows[0]["hint"] or rows[0]["confidence"] == 1))

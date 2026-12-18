@@ -47,6 +47,8 @@ with tempfile.TemporaryDirectory() as tmp:
                         difficulty=i // 200 % 5 + 1,
                         source="test",
                         key_source="test",
+                        reviewed=True,
+                        key_verified=True,
                         explanation="test",
                         hint="test",
                     )

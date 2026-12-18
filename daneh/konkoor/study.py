@@ -3,7 +3,7 @@
 import json, uuid, math, os
 from datetime import date
 from fsrs import Card, Rating, Scheduler
-from .store import db, now, today, read, dump, shamsi, TEHRAN
+from .store import db, now, today, read, dump, shamsi, norm, TEHRAN
 from .maze import upcoming
 from . import policy
 
@@ -431,13 +431,16 @@ def finish(c, sid):
         previous = c.execute(
             "select card from reviews where q=?", (q["id"],)
         ).fetchone()
-        assisted = r["hint"] or conf == 1
-        if choice:
-            w = (0.35 if previous else 1) * (
-                0.3 if assisted and ok else 0.75 if slow and ok else 1
-            )
+        helped = bool(r["hint"])
+        guess = bool(choice and conf == 1 and not helped)
+        assisted = helped or guess
+        independent = bool(choice and not assisted)
+        if independent:
+            w = (0.35 if previous else 1) * (0.75 if slow and ok else 1)
             m = update(m, q["difficulty"], ok, w)
             c.execute("insert or replace into skills values(?,?,?,?)", (k, m, n + 1, i))
+        # Helped answers and guesses still receive FSRS review and feedback,
+        # but never increment independent mastery evidence.
         card = Card.from_dict(json.loads(previous[0])) if previous else Card()
         rating = (
             Rating.Again if not ok else Rating.Hard if assisted or slow else Rating.Good
@@ -485,6 +488,15 @@ def report(c, sid):
         ok = r["choice"] == q["answer"]
         correct += ok
         wrong += bool(r["choice"]) and not ok
+        evidence_class = (
+            "blank"
+            if not r["choice"]
+            else "assisted"
+            if r["hint"]
+            else "guess"
+            if (r["confidence"] or 1) == 1
+            else "independent"
+        )
         details.append(
             dict(
                 id=q["id"],
@@ -503,6 +515,7 @@ def report(c, sid):
                 reason=r["reason"],
                 confidence=r["confidence"],
                 hint_used=bool(r["hint"]),
+                evidence_class=evidence_class,
                 repair_step=read_step(c, q["topic"], r)
                 if not ok or r["error"]
                 else None,
@@ -512,9 +525,25 @@ def report(c, sid):
                 else "بازگشت به دلیل پاسخ و مرور فاصله‌دار",
             )
         )
+    def evidence_summary(kind):
+        selected = [d for d in details if d["evidence_class"] == kind]
+        hits = sum(bool(d["correct"]) for d in selected)
+        return dict(
+            attempted=len(selected),
+            correct=hits,
+            wrong=len(selected) - hits,
+            accuracy=round(hits / len(selected), 4) if selected else None,
+        )
+
+    a = session(c, sid)
     return dict(
         session=sid,
         closed=True,
+        mode=a["mode"],
+        score_basis="درصد رسمی همهٔ پاسخ‌ها؛ accuracyهای کمکی و مستقل جدا و بدون نمره منفی",
+        independent=evidence_summary("independent"),
+        assisted=evidence_summary("assisted"),
+        guesses=evidence_summary("guess"),
         correct=correct,
         wrong=wrong,
         blank=len(rows) - correct - wrong,
@@ -552,7 +581,8 @@ def dashboard():
             )
         ]
         rows = c.execute("""select pred,confidence,choice=json_extract(data,'$.answer') ok from turns join items on q=items.id
-          where stamp is not null and choice>0 and hint=0 order by stamp desc limit 100""").fetchall()
+          where stamp is not null and choice>0 and hint=0 and confidence>1
+          order by stamp desc limit 100""").fetchall()
         high = [r["ok"] for r in rows if r["confidence"] == 3]
         return dict(
             xp=xp,
@@ -568,6 +598,77 @@ def dashboard():
             if rows
             else None,
         )
+
+
+COVERAGE_SUBJECTS = ("زیست", "شیمی", "فیزیک", "ریاضی")
+
+
+def coverage():
+    """Count local records without inventing syllabus-coverage percentages."""
+    with db() as c:
+        target, nodes = priorities(c)
+        graph = read(c, "topics")
+        attempts = dict(
+            c.execute(
+                """select i.topic,count(*) from turns t join items i on i.id=t.q
+        where t.stamp is not null and t.choice>0 and t.hint=0 and t.confidence>1
+        group by i.topic"""
+            )
+        )
+
+    def group(value):
+        normalized = norm(value)
+        return next(
+            (s for s in COVERAGE_SUBJECTS if normalized.startswith(norm(s))), "دیگر"
+        )
+
+    synthetic = bool(graph) and all(
+        key.startswith(("demo.", "fixture.", "synthetic."))
+        or any(
+            word in norm(topic["source"])
+            for word in ("ساختگی", "مصنوعی", "آزمایشی")
+        )
+        for key, topic in graph.items()
+    )
+    subjects = []
+    for subject in COVERAGE_SUBJECTS:
+        members = [n for n in nodes if group(n["subject"]) == subject]
+        targeted = [n for n in members if n["exam_weight"]]
+        subjects.append(
+            dict(
+                subject=subject,
+                local_topics=len(members),
+                local_questions=sum(n["questions"] for n in members),
+                target_topics=len(targeted),
+                target_questions=sum(n["questions"] for n in targeted),
+                independent_attempts=sum(attempts.get(n["id"], 0) for n in members),
+                due_reviews=sum(n["due"] for n in members),
+                model_estimated_mastered_topics=sum(
+                    bool(n["attempts"]) and (n["mastery"] or 0) >= 0.65
+                    for n in members
+                ),
+                coverage_percent=None,
+                status="local_counts_only" if members else "no_local_records",
+            )
+        )
+    return dict(
+        data_class="synthetic_demo" if synthetic else "local_unverified",
+        real_data_status=(
+            "BLOCKED_MISSING_REAL_DATA" if synthetic else "UNVERIFIED_LOCAL_DATA"
+        ),
+        coverage_percent=None,
+        target=target,
+        subjects=subjects,
+        notice=(
+            "این‌ها شمارش رکوردهای همین پایگاه هستند، نه درصد پوشش سرفصل. "
+            "بدون نگاشت کامل و تأییدشدهٔ منبع/سرفصل و بانک واقعی، درصد و تسلط واقعی اعلام نمی‌شود."
+        ),
+        real_data_requirements=[
+            "منبع و کلید تأییدشده برای هر چهار درس",
+            "نگاشت نسخه‌دار مباحث بانک به سرفصل رسمی و بودجهٔ آزمون",
+            "دادهٔ کافی پاسخ مستقل برای برآورد؛ تخمین مدل جای اندازه‌گیری واقعی نیست",
+        ],
+    )
 
 
 def coach(sid, qid):

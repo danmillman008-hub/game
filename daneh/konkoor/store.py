@@ -123,6 +123,10 @@ class Question(Model):
     hint: Text
     source: Text
     key_source: Text
+    # Extraction always sets both to False. Publishing requires an explicit,
+    # per-item human attestation; Pack.reviewed alone cannot approve a draft.
+    reviewed: bool = False
+    key_verified: bool = False
     asset: (
         Annotated[str, StringConstraints(pattern=r"^(?:c11|b12)-[0-9]{3}\.webp$")]
         | None
@@ -167,6 +171,14 @@ def read(c, table):
 def publish(pack):
     if not pack.reviewed:
         raise ValueError("ابتدا منبع، کلید و سرفصل‌ها را بررسی و reviewed را فعال کن")
+    unverified = [
+        q.id for q in pack.questions if not q.reviewed or not q.key_verified
+    ]
+    if unverified:
+        raise ValueError(
+            "تست بدون تأیید جداگانهٔ متن و کلید قابل انتشار نیست: "
+            + ", ".join(unverified[:5])
+        )
     import hashlib
 
     with db(True) as c:

@@ -281,6 +281,15 @@ def shortlist(text, limit=5):
     ]
 
 
+def draft_question_id(book, page, value):
+    """Qualify an ID without truncating distinct long IDs into collisions."""
+    raw = f"{book}.{page}.{value}"
+    if len(raw) <= 96:
+        return raw
+    digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:40]
+    return f"{book}.{page}.{digest}"
+
+
 def extract(book, start, end, kind, key_page=None, refresh=False, key_book=None):
     if not 1 <= start <= end:
         raise ValueError("بازه نامعتبر")
@@ -294,7 +303,13 @@ def extract(book, start, end, kind, key_page=None, refresh=False, key_book=None)
     key_book = key_book or book
     context_digest = hashlib.sha256(
         dump(
-            ["key-v2", topics, os.getenv("KONKOOR_MODEL"), key_book, key_page]
+            [
+                "key-v3",
+                sorted(topics, key=lambda t: t["id"]),
+                os.getenv("KONKOOR_MODEL"),
+                key_book,
+                key_page,
+            ]
         ).encode()
     ).hexdigest()
     schema = {"questions": Question, "topics": Topic, "exams": Exam}[kind]
@@ -345,7 +360,7 @@ def extract(book, start, end, kind, key_page=None, refresh=False, key_book=None)
             for x in getattr(ans, kind):
                 x.source = f"{book} p.{p} | {x.source}"
                 if kind == "questions":
-                    x.id = f"{book}.{p}.{x.id}"[:96]
+                    x.id = draft_question_id(book, p, x.id)
                     if key_page:
                         x.key_source = f"{key_book} p.{key_page} | {x.key_source}"
                     body = norm(pages[str(p)] + " " + pages.get(str(p + 1), ""))
@@ -372,6 +387,11 @@ def extract(book, start, end, kind, key_page=None, refresh=False, key_book=None)
                 )
         getattr(out, kind).extend(getattr(ans, kind))
         out.warnings.extend([f"p.{p} {w}" for w in ans.warnings])
+    # A cached or remote draft is never an approval. Even changing only
+    # Pack.reviewed cannot make these questions eligible for scoring.
+    for question in out.questions:
+        question.reviewed = False
+        question.key_verified = False
     return dict(reviewed=False, **{kind: getattr(out, kind)}), out.warnings
 
 
@@ -403,6 +423,11 @@ def correct(book, page, body):
         )
         c.execute("delete from search where rowid=?", (r[0],))
         c.execute("insert into search(rowid,body) values(?,?)", (r[0], norm(body)))
+        # Draft p reads pages p/p+1 and draft p-1 reads p-1/p.
+        # Drop both cached drafts after a manual source correction.
+        c.execute(
+            "delete from drafts where book=? and p in (?,?)", (book, page, page - 1)
+        )
     return dict(book=book, page=page, method="manual")
 
 
